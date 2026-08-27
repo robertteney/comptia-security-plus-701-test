@@ -1,0 +1,2180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CompTIA Security+ (SY0-701) - Practice Test with PBQs</title>
+    <style>
+        :root {
+            --pearson-blue: #00517c;
+            --pearson-light-blue: #eef7fc;
+            --dark-gray: #333333;
+            --light-gray: #f4f4f4;
+            --border-color: #cccccc;
+            --success-color: #2e7d32;
+            --fail-color: #c62828;
+            --pbq-bg: #f8fafc;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: var(--dark-gray);
+            background-color: #ffffff;
+        }
+
+        header {
+            background-color: var(--pearson-blue);
+            color: white;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 15px;
+            font-weight: bold;
+            border-bottom: 4px solid #f2a900;
+        }
+
+        .timer-box {
+            background-color: #ffffff;
+            color: var(--dark-gray);
+            padding: 6px 16px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 16px;
+            border: 1px solid var(--border-color);
+        }
+
+        .container {
+            max-width: 1020px;
+            margin: 0 auto;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .start-screen-title {
+            color: var(--pearson-blue);
+            font-size: 36px;
+            font-weight: bold;
+            text-align: center;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+
+        .start-screen-subtitle {
+            font-size: 18px;
+            text-align: center;
+            color: #444444;
+            max-width: 800px;
+            margin: 0 auto 25px auto;
+            line-height: 1.5;
+        }
+
+        .launch-timer-container {
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 16px;
+            font-weight: bold;
+            color: var(--fail-color);
+        }
+
+        .launch-timer-box {
+            display: inline-block;
+            background-color: #fff0f0;
+            border: 2px solid var(--fail-color);
+            padding: 8px 22px;
+            border-radius: 6px;
+            font-family: monospace;
+            font-size: 24px;
+            margin-top: 8px;
+            box-shadow: 0 2px 6px rgba(198, 40, 40, 0.15);
+        }
+
+        .setup-parameters-box {
+            background-color: #f0f4f8;
+            border-radius: 6px;
+            padding: 25px 35px;
+            max-width: 680px;
+            margin: 0 auto 20px auto;
+            box-sizing: border-box;
+        }
+
+        .setup-parameters-box h2 {
+            margin-top: 0;
+            font-size: 19px;
+            color: #222222;
+            margin-bottom: 12px;
+        }
+
+        .setup-parameters-box ul {
+            margin: 0;
+            padding-left: 20px;
+            line-height: 1.8;
+            font-size: 16px;
+            color: #333333;
+        }
+
+        .exam-rules-box {
+            background-color: #fff8e6;
+            border: 1px solid #ffe0b2;
+            border-left: 5px solid #f2a900;
+            border-radius: 6px;
+            padding: 25px 35px;
+            max-width: 680px;
+            margin: 0 auto 30px auto;
+            box-sizing: border-box;
+        }
+
+        .exam-rules-box h2 {
+            margin-top: 0;
+            font-size: 19px;
+            color: #855300;
+            margin-bottom: 12px;
+        }
+
+        .exam-rules-box ul {
+            margin: 0;
+            padding-left: 20px;
+            line-height: 1.8;
+            font-size: 15px;
+            color: #4a3800;
+        }
+
+        .btn-center-container {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .start-btn {
+            background-color: #f2a900;
+            color: #000000;
+            font-size: 18px;
+            padding: 14px 45px;
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+        }
+
+        .start-btn:hover {
+            background-color: #e09d00;
+        }
+
+        .exam-interface {
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            background: #ffffff;
+            margin-top: 20px;
+        }
+
+        .top-nav {
+            background-color: var(--pearson-light-blue);
+            padding: 12px 20px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+        }
+
+        .flag-btn {
+            background-color: #ffffff;
+            border: 1px solid #999999;
+            padding: 6px 14px;
+            cursor: pointer;
+            border-radius: 4px;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .flag-btn.flagged {
+            background-color: #fff3cd;
+            border-color: #ffc107;
+            color: #856404;
+            font-weight: bold;
+        }
+
+        .question-area {
+            padding: 30px;
+            min-height: 380px;
+        }
+
+        .question-meta {
+            font-size: 13px;
+            color: #666666;
+            margin-bottom: 12px;
+            font-weight: bold;
+        }
+
+        .pbq-badge {
+            display: inline-block;
+            background-color: #e0f2fe;
+            color: #0369a1;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-left: 8px;
+            border: 1px solid #bae6fd;
+        }
+
+        .question-text {
+            font-size: 16px;
+            font-weight: bold;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .options-list {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .option-item {
+            margin-bottom: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+        }
+
+        .option-item:hover {
+            background-color: #fcfcfc;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: flex-start;
+            padding: 15px 20px;
+            cursor: pointer;
+            width: 100%;
+            box-sizing: border-box;
+            font-size: 15px;
+            line-height: 1.4;
+        }
+
+        .option-label input {
+            margin-right: 15px;
+            margin-top: 3px;
+            transform: scale(1.1);
+        }
+
+        .bottom-nav {
+            background-color: var(--light-gray);
+            padding: 15px 20px;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .nav-btn {
+            background-color: #00517c;
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        .nav-btn:hover {
+            background-color: #003b5c;
+        }
+
+        .nav-btn:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+            color: #777777;
+        }
+
+        .submit-btn {
+            background-color: var(--success-color);
+        }
+        .submit-btn:hover {
+            background-color: #215025;
+        }
+
+        .dashboard-card {
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            background: white;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        }
+
+        .score-header {
+            display: flex;
+            align-items: baseline;
+            gap: 15px;
+            margin-bottom: 8px;
+        }
+
+        .big-score {
+            font-size: 54px;
+            font-weight: 800;
+            color: #111111;
+        }
+
+        .status-badge {
+            font-size: 16px;
+            font-weight: bold;
+            padding: 5px 16px;
+            border-radius: 4px;
+            text-transform: uppercase;
+        }
+        .status-pass { background-color: #d4edda; color: var(--success-color); }
+        .status-fail { background-color: #f8d7da; color: var(--fail-color); }
+
+        .metric-line {
+            font-size: 14px;
+            color: #555555;
+            margin-bottom: 15px;
+        }
+
+        .alert-banner {
+            background-color: #eef7fc;
+            border-left: 4px solid #00517c;
+            padding: 14px 20px;
+            font-size: 14px;
+            margin-bottom: 30px;
+            line-height: 1.4;
+        }
+
+        .domain-row {
+            margin-bottom: 20px;
+        }
+        .domain-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            margin-bottom: 6px;
+        }
+        .progress-bar-bg {
+            background-color: #eaeaea;
+            height: 12px;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+        .progress-bar-fill {
+            background-color: #00517c;
+            height: 100%;
+            width: 0%;
+        }
+
+        .review-item {
+            border-bottom: 1px solid var(--border-color);
+            padding: 25px 0;
+        }
+        .review-item.incorrect {
+            border-left: 4px solid var(--fail-color);
+            padding-left: 20px;
+        }
+        .rationale-box {
+            background-color: #f8f9fa;
+            padding: 15px;
+            margin-top: 12px;
+            border-radius: 4px;
+            font-size: 14px;
+            line-height: 1.5;
+            border: 1px solid #eaeaea;
+        }
+
+        .hidden { display: none !important; }
+
+        /* ================= PBQ SPECIFIC STYLES ================= */
+        .pbq-container {
+            background: var(--pbq-bg);
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 20px;
+            margin-top: 15px;
+        }
+        
+        .pbq-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        .pbq-panel {
+            border: 1px solid #94a3b8;
+            background: #ffffff;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+        .pbq-panel-head {
+            background: #00517c;
+            color: white;
+            font-weight: bold;
+            padding: 8px 12px;
+            font-size: 14px;
+        }
+        .pbq-bank, .pbq-workflow {
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            min-height: 340px;
+        }
+        .pbq-cmd {
+            background: #fef08a;
+            border: 1px solid #eab308;
+            padding: 8px 10px;
+            font-family: monospace;
+            font-size: 13px;
+            border-radius: 4px;
+            cursor: pointer;
+            user-select: none;
+        }
+        .pbq-cmd.used { opacity: 0.4; cursor: default; pointer-events: none; }
+        .pbq-slot {
+            background: #f1f5f9;
+            border: 2px dashed #cbd5e1;
+            border-radius: 4px;
+            min-height: 42px;
+            padding: 6px 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+        .pbq-slot-label {
+            font-weight: bold;
+            font-size: 13px;
+            color: #475569;
+            min-width: 60px;
+        }
+
+        /* PBQ 2: Dropdowns */
+        .pbq-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-left: 4px solid #0284c7;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+        }
+        .pbq-card-desc { font-weight: 600; margin-bottom: 10px; font-size: 14px; }
+        .pbq-dropdown-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+        }
+        .pbq-dropdown-grid label {
+            font-size: 12px;
+            font-weight: bold;
+            color: #475569;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .pbq-dropdown-grid select {
+            padding: 6px 8px;
+            border-radius: 4px;
+            border: 1px solid #cbd5e1;
+            font-size: 13px;
+        }
+
+        /* SVG Interactive Diagram Elements */
+        .svg-clickable {
+            cursor: pointer;
+            transition: transform 0.2s, filter 0.2s;
+        }
+        .svg-clickable:hover {
+            filter: drop-shadow(0px 0px 6px rgba(2, 132, 199, 0.8));
+        }
+
+        /* PBQ 4 Log Display */
+        .pbq-log-box {
+            background: #000000;
+            color: #ffffff;
+            font-family: 'Courier New', monospace;
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            height: 220px;
+            overflow-y: auto;
+            white-space: pre;
+            margin-bottom: 12px;
+            border: 1px solid #334155;
+            line-height: 1.45;
+        }
+        .pbq-radio-group {
+            display: flex;
+            gap: 15px;
+            font-size: 13px;
+            background: #ffffff;
+            padding: 8px 12px;
+            border-radius: 4px;
+            border: 1px solid #e2e8f0;
+        }
+
+        /* Modal Box Styling for PBQ 3 */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-box {
+            background: #e1f5fe;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 650px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+            overflow: hidden;
+            border: 1px solid #0288d1;
+        }
+        .modal-header {
+            background: #0288d1;
+            color: white;
+            padding: 10px 16px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .modal-body {
+            padding: 20px;
+            background: #ffffff;
+        }
+        .modal-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        .modal-row label {
+            width: 220px;
+            font-size: 13px;
+            font-weight: bold;
+            color: #334155;
+        }
+        .modal-row select, .modal-row span {
+            flex: 1;
+            padding: 6px 10px;
+            border-radius: 4px;
+            border: 1px solid #cbd5e1;
+            font-size: 13px;
+        }
+        .modal-footer {
+            padding: 12px 20px;
+            background: #f1f5f9;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        @media (max-width: 768px) {
+            .pbq-layout { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header id="exam-header" class="hidden">
+        <div>CompTIA Security+ SY0-701 — Practice Test 1</div>
+        <div class="timer-box" id="timer-display">90:00</div>
+    </header>
+
+    <div class="container">
+        <div id="start-screen">
+            <div class="start-screen-title">CompTIA Security+ (SY0-701)</div>
+            <div class="start-screen-subtitle">
+                Welcome to the Security+ practice exam. This engine mimics the target domain distributions, item weights, and interface controls of a live performance examination.
+            </div>
+            
+            <div class="launch-timer-container">
+                You have 5 minutes to review the instructions and begin the exam. The exam will start automatically when time expires:
+                <br>
+                <div class="launch-timer-box" id="launch-timer-display">05:00</div>
+            </div>
+
+            <div class="setup-parameters-box">
+                <h2>Exam Setup Parameters:</h2>
+                <ul>
+                    <li>Domain 1 (General Security Concepts): 12%</li>
+                    <li>Domain 2 (Threats, Vulnerabilities, Mitigations): 22%</li>
+                    <li>Domain 3 (Security Architecture): 18%</li>
+                    <li>Domain 4 (Security Operations): 28%</li>
+                    <li>Domain 5 (Security Management & Oversight): 20%</li>
+                    <li>Duration: 90 Minutes | Target Passing Score: 750 / 900</li>
+                </ul>
+            </div>
+
+            <div class="exam-rules-box">
+                <h2>Testing Environment & Rules (Treat Like Actual Exam):</h2>
+                <ul>
+                    <li><strong>Cleared Desk Policy:</strong> Remove all study guides, scrap paper, external books, and unapproved items from your immediate workspace.</li>
+                    <li><strong>No Notes or Reference Material:</strong> Rely solely on your existing knowledge during the 90-minute testing session.</li>
+                    <li><strong>No Talking or Reading Out Loud:</strong> Speaking aloud or repeating question texts vocalized is strictly prohibited in official testing environments.</li>
+                    <li><strong>No Unapproved Electronic Devices:</strong> Mobile phones, smartwatches, recording devices, or secondary displays must be turned off and put away.</li>
+                    <li><strong>Continuous Test Session:</strong> Once launched, the exam timer runs continuously. Manage your time across both PBQs and multiple-choice questions effectively.</li>
+                </ul>
+            </div>
+
+            <div class="btn-center-container">
+                <button class="start-btn" onclick="startExamEngine()">Launch Exam</button>
+            </div>
+        </div>
+
+        <div id="exam-engine" class="exam-interface hidden">
+            <div class="top-nav">
+                <span id="question-counter">Question 1 of 74</span>
+                <button class="flag-btn" id="flag-toggle" onclick="toggleItemFlag()">
+                    <span>🏳</span> Flag for Review
+                </button>
+            </div>
+
+            <div class="question-area" id="active-question-zone"></div>
+
+            <div class="bottom-nav">
+                <button class="nav-btn" id="prev-btn" onclick="navigateItem(-1)">Previous</button>
+                <button class="nav-btn" id="review-map-btn" onclick="openReviewPanel()">Review Screen</button>
+                <button class="nav-btn" id="next-btn" onclick="navigateItem(1)">Next</button>
+            </div>
+        </div>
+
+        <div id="review-panel-screen" class="exam-interface hidden">
+            <div class="top-nav">
+                <div>
+                    <h2 style="margin:0 0 5px 0; font-size:18px;">Item Review Index</h2>
+                    <span style="color:#666; font-size:13px;">Verify all target entries prior to confirming formal processing submission.</span>
+                </div>
+            </div>
+            <div style="padding: 25px; max-height: 420px; overflow-y: auto;" id="review-matrix-container"></div>
+            <div class="bottom-nav">
+                <button class="nav-btn" onclick="exitReviewPanel()">Return to Quiz</button>
+                <button class="nav-btn submit-btn" onclick="processFinalSubmission()">Submit Exam</button>
+            </div>
+        </div>
+
+        <div id="results-screen" class="hidden">
+            <div class="dashboard-card">
+                <div class="score-header">
+                    <div class="big-score" id="scaled-score-val">0</div>
+                    <div id="pass-fail-badge" class="status-badge">FAILED</div>
+                </div>
+                <div class="metric-line">
+                    Practice scaled score: <span id="scaled-score-lbl">0</span> / 900 | Practice passing score: 750
+                </div>
+                <div class="metric-line" style="font-weight: bold;" id="raw-performance-lbl">
+                    Raw performance: 0.0 / 110.0 points (0%)
+                </div>
+                <div class="alert-banner">
+                    Review your performance below. PBQs are evaluated with partial credit up to 10 points each.
+                </div>
+
+                <h3>Domain Performance</h3>
+                <div id="domain-performance-rows"></div>
+            </div>
+
+            <h2 style="margin-top: 40px; color:#222;">Detailed Item Evaluation (Missed / Partial Items)</h2>
+            <div id="detailed-breakdown-container"></div>
+        </div>
+    </div>
+
+    <!-- Modal Dialog Container for PBQ 3 -->
+    <div id="vpnModal" class="modal-overlay hidden">
+        <div class="modal-box">
+            <div class="modal-header">
+                <span id="vpn-modal-title">VPN Concentrator Configuration</span>
+                <span style="cursor:pointer;" onclick="closeVPNModal()">✖</span>
+            </div>
+            <div class="modal-body" id="vpn-modal-form-content"></div>
+            <div class="modal-footer" id="vpn-modal-footer"></div>
+        </div>
+    </div>
+
+    <script>
+        const staticQuestionBank = [];
+
+        function addPBQ(id, domainId, dName, objTag, text, pbqType) {
+            staticQuestionBank.push({
+                isPBQ: true,
+                pbqId: id,
+                domain: domainId,
+                domainName: dName,
+                objective: objTag,
+                text: text,
+                type: pbqType,
+                points: 10
+            });
+        }
+
+        function addQ(domainId, dName, objTag, questionText, optionArr, correctIndex, explanationText) {
+            staticQuestionBank.push({
+                isPBQ: false,
+                domain: domainId,
+                domainName: dName,
+                objective: objTag,
+                text: questionText,
+                options: optionArr,
+                keyIndex: correctIndex,
+                rationale: explanationText,
+                points: 1
+            });
+        }
+
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        // ==================== PERFORMANCE-BASED QUESTIONS (1 - 4) ====================
+        addPBQ(1, 4, "4.0 Security Operations", "4.6 Identity & Access", "PBQ 1: A security engineer is setting up SSH passwordless authentication for the first time. Use the MINIMUM set of commands to set this up and verify that it works. Click commands from the left panel to place them into the sequence slots on the right in the correct order.", "dragdrop_ssh");
+        addPBQ(2, 2, "2.0 Threats, Vulnerabilities, and Mitigations", "2.4 Indicators of Malicious Activity", "PBQ 2: Analyze each malware behavior scenario below. Select the correct Target System, Attack Identified, and Best Remediation from the drop-down menus.", "dropdown_malware");
+        addPBQ(3, 3, "3.0 Security Architecture", "3.2 Securing Infrastructure", "PBQ 3: Configure a Site-to-Site IPsec VPN between Columbus Site (VPN1: 5.5.5.10/24) and Dallas Site (VPN2: 5.5.5.20/24). Click either VPN Concentrator in the topology diagram below to open its Phase 1 and Phase 2 configuration dialog.", "vpn_config");
+        addPBQ(4, 4, "4.0 Security Operations", "4.9 Data Source Investigations", "PBQ 4: Click each device and the firewall in the network diagram below to inspect their full log outputs. You must analyze all devices before completing diagnosis. Select the security status (Origin, Infected, or Clean) for each host.", "log_analysis");
+
+        // ==================== DOMAIN 1.0: GENERAL SECURITY CONCEPTS (8 QUESTIONS) ====================
+        addQ(1, "1.0 General Security Concepts", "1.1 Security Controls", "An organization's security policy requires all employees to display their corporate access badges visibly at all times while inside the facility. Security guards conduct random floor walks to ensure compliance. If an employee fails to display their badge, their supervisor is notified immediately. Which control category and control type are demonstrated by the random walks and notifications?", ["Operational and Detective", "Technical and Corrective", "Managerial and Preventive", "Physical and Deterrent"], 0, "The random compliance walkthroughs are standard operational personnel procedures (Operational control) designed to uncover existing policy violations after they have occurred (Detective control).");
+        addQ(1, "1.0 General Security Concepts", "1.1 Security Controls", "An automated security script parses enterprise directory server attributes nightly. If an unauthorized privilege assignment is discovered on a service account, it drops the permissions back to the company's approved baseline signature automatically. What type of control does this system update represent?", ["Corrective", "Deterrent", "Directive", "Compensating"], 0, "Corrective controls work to remedy violations or restore normal baseline conditions once an anomaly or security issue is discovered.");
+        addQ(1, "1.0 General Security Concepts", "1.2 Fundamental Concepts", "A systems engineer wants to design an enterprise access validation method where no entities are granted implicit entry across network borders. The connection validation component must check location metrics, behavioral baseline data, and certificate identity validity before issuing localized tokens. Which specific Zero Trust engine is responsible for making the logical calculation to approve or deny this connection request?", ["Policy Engine", "Policy Enforcement Point", "Data Plane", "Control Plane Architecture"], 0, "The Policy Engine is the brain in a Zero Trust layout that evaluates contextual data points and organizational security rules to decide if access should be granted.");
+        addQ(1, "1.0 General Security Concepts", "1.2 Fundamental Concepts", "A facility planner requires high-impact physical security protection elements to stop unauthorized heavy vehicles from intentionally crashing into a data center courtyard perimeter entrance. Which physical asset configuration should be installed?", ["Bollards", "Access control vestibules", "Brambles", "Faraday shields"], 0, "Bollards are heavy concrete or steel vertical posts anchored deep into the ground to absorb vehicular impacts and block vehicle passage.");
+        addQ(1, "1.0 General Security Concepts", "1.2 Fundamental Concepts", "An executive disputes signing an online intellectual property data transfer agreement. The security response team confirms the corporate signing certificate linked to the executive's private key was applied with a cryptographically verified timestamp. Which security concept prevents the executive from claiming they did not complete the transaction?", ["Non-repudiation", "Confidentiality", "Availability", "Asset Accounting"], 0, "Non-repudiation ensures that a transaction or message signature cannot be denied by the original sender, which is typically accomplished using public key asymmetric structures.");
+        addQ(1, "1.0 General Security Concepts", "1.3 Change Management", "An engineer is applying a critical software patch on a main enterprise resource planning (ERP) server. To ensure that core daytime business actions are not disrupted, the engineer requests a scheduled block of time during non-business hours where the update can safely run. What is this allocated time block called?", ["Maintenance window", "Backout window", "Downtime analysis phase", "Standard operating procedure gap"], 0, "A maintenance window is a formal timeframe set aside by change management policies to perform necessary system upgrades while minimizing disruption to business operations.");
+        addQ(1, "1.0 General Security Concepts", "1.3 Change Management", "A security manager reviews an infrastructure modification proposal to update a firewall rule configuration. While the proposal contains the rule syntax changes and lab testing results, it lacks a documented, step-by-step rolling-back guide to quickly restore the previous stable network configuration if the update fails. What change management item is missing?", ["Backout plan", "Impact analysis documentation", "Version code validation", "Stakeholder registry indexing"], 0, "A backout plan is a step-by-step recovery guide that outlines how to reverse a system modification and safely restore systems back to their previous stable baseline if a change fails during deployment.");
+        addQ(1, "1.0 General Security Concepts", "1.4 Cryptographic Solutions", "An internal processing mechanism needs to protect data records inside a massive transactional datastore. The chosen system must be highly performant, processing massive amounts of data with minimal latency, and will use a single key to encrypt and decrypt the information. Which cryptographic approach best fits these needs?", ["Symmetric algorithm", "Asymmetric public key infrastructure", "Asymmetric digital signatures", "Ephemeral certificate signing requests"], 0, "Symmetric algorithms use a single key for both encryption and decryption. They are much faster and require less CPU overhead than asymmetric choices, making them ideal for bulk database record processing.");
+
+        // ==================== DOMAIN 2.0: THREATS, VULNERABILITIES, AND MITIGATIONS (15 QUESTIONS) ====================
+        addQ(2, "2.0 Threats, Vulnerabilities, and Mitigations", "2.1 Threat Actors", "A large business discovers that intellectual property files were stolen from its main research vault. Forensic data shows a stealthy, persistent attack that utilized custom malware and zero-day exploits to pivot through networks for over six months without triggering any service outages. What class of threat actor is most likely behind this attack?", ["Nation-state", "Unskilled attacker", "Hacktivist", "Shadow IT coordinator"], 0, "Nation-state threat actors are characterized by deep financial backing, advanced capabilities, and long-term, stealthy operations focused on espionage or corporate data theft.");
+        addQ(2, "2.0 Threats, Vulnerabilities, and Mitigations", "2.1 Threat Actors", "An IT manager notices that members of the creative group are using a non-approved external cloud service to sync and share project drafts. The group claims they used the tool because the company's approved solution is too slow, making it hard to hit their project deadlines. What security risk landscape does this configuration represent?", ["Shadow IT", "Organized crime", "Malicious insider threat", "External threat vector"], 0, "Shadow IT refers to any hardware, software, or cloud service deployed within an organization without the explicit knowledge, approval, or security review of the central IT department.");
+        addQ(2, "2.0 Threats, Vulnerabilities, and Mitigations", "2.2 Threat Vectors", "An employee receives a text message on their personal smartphone that appears to come from their credit union. The message claims that a suspicious transfer took place and provides a link where they must log in to confirm their identity. The link opens a fake login page designed to steal credentials. What type of attack is this?", ["Smishing", "Vishing", "Watering hole attack", "Typosquatting"], 0, "Smishing is a form of social engineering or phishing that is carried out over Short Message Service (SMS) text messaging platforms.");
+        addQ(2, "2.0 Threats, Vulnerabilities, and Mitigations", "2.2 Threat Vectors", "A security analyst discovers that an attacker was able to access a company's internal network by exploiting an old staging server. The server was running a legacy operating system version that the software vendor stopped supporting or patching over a year ago. What threat vector does this system represent?", ["Unsupported systems and applications", "Default credential vulnerabilities", "Removable device vector tracking", "Client-based host validation bypass"], 0, "Unsupported systems and applications have reached their end-of-life, meaning the vendor no longer provides security updates and patches, leaving them vulnerable to exploits.");
+        addQ(2, "2.0 Threats, Vulnerabilities, and Mitigations", "2.2 Threat Vectors", "An administrative assistant receives an email that appears to come from the company CEO. The email states that the CEO is currently at an airport security gate and needs the assistant to purchase five digital gift cards for an urgent client meeting within the next 15 minutes. Which social engineering principles are being used here?", ["Urgency and Authority", "Consensus and Social Proof", "Familiarity and Liking", "Scarcity and Trust"], 0, "By masquerading as a high-ranking executive (Authority) and setting a strict 15-minute deadline (Urgency), the attacker applies pressure to trick the target into acting without thinking or verifying the request.");
+        addQ(2, "2.0 Threats, Vulnerabilities, and Mitigations", "2.3 Vulnerabilities", "An attacker inputs a long string of characters into a web form text box that asks for a phone number. The application fails to validate the size of the input data, allowing it to spill over and overwrite adjacent spaces in system memory. This alters pointer addresses and executes a small piece of malicious code hidden within the input string. What vulnerability did the attacker exploit?", ["Buffer overflow", "Race condition", "SQL injection", "Jailbreaking"], 0, "A buffer overflow occurs when an application receives more data than its allocated memory buffer can hold, causing the extra data to overflow into adjacent memory blocks and overwrite executable code or memory structures.");
+        addQ(2, "2.0 Threats, Vulnerabilities, and Mitigations", "2.3 Vulnerabilities", "A security tool flags an application issue where a program performs an initial check to verify that a data file exists and is authorized for editing. However, in the fraction of a second between when the check completes and when the change is applied, an attacker can swap the target file with a malicious symbolic link. What specific type of vulnerability is this?", ["Time-of-check (TOC) to time-of-use (TOU) race condition", "Memory injection flaw", "Sideloading vulnerability", "Virtual machine escape"], 0, "A TOC/TOU flaw is a race condition where the security state of a resource changes in the window between when the system checks the resource and when it actually uses it.");
+        addQ(2, "2.0 Threats, Vulnerabilities, and Mitigations", "2.3 Vulnerabilities", "An analyst notices that a company's customer portal handles searches by taking user text inputs and appending them directly into a database query string without any processing or validation. This allows external users to manipulate the search field to view all tables inside the corporate database. What category of vulnerability is present?", ["Structured Query Language injection (SQLi)", "Cross-site scripting (XSS)", "Cryptographic protocol weakness", "Buffer overflow vulnerability"], 0, "SQL injection occurs when unvalidated user inputs are passed directly to a database interpreter, allowing an attacker to manipulate backend queries and access unauthorized data.");
+        addQ(2, "2.0 Threats, Vulnerabilities, and Mitigations", "2.4 Indicators of Malicious Activity", "A data server suddenly drops offline. When the administrator connects to the local console, they see that all application data files have had their extensions changed to '.locked' and a text file has been placed on the desktop demanding a payment in Bitcoin to recover the files. What type of malware caused this incident?", ["Ransomware", "Trojan horse", "Worm", "Rootkit"], 0, "Ransomware is malware designed to encrypt a victim's files and demand payment in exchange for the decryption key.");
+        addQ(2, "2.0 Threats, Vulnerabilities, and Mitigations", "2.4 Indicators of Malicious Activity", "A corporate monitoring alert flags an anomalous access log event. A user account successfully logs into a local system from a Chicago office, and then less than five minutes later, the exact same user account authenticates successfully from an IP address located in London, England. Which log indicator should be flagged here?", ["Impossible travel", "Concurrent session limit", "Out-of-cycle logging", "Password spraying"], 0, "An impossible travel alert triggers when authentication events occur at different physical locations within a timeframe that is physically impossible to achieve by normal travel.");
+        addQ(2, "2.0 Threats, Vulnerabilities, and Mitigations", "2.4 Indicators of Malicious Activity", "A company's primary web server experiences a massive, unexpected spike in traffic that impacts performance for legitimate customers. System logs show millions of connection requests hitting a resource-heavy script simultaneously from thousands of different IP addresses spread across the globe. What attack is the server experiencing?", ["Distributed Denial-of-Service (DDoS)", "Directory traversal", "Birthday attack", "Privilege escalation"], 0, "A DDoS attack leverages a distributed network of compromised systems (botnets) to flood a target server with traffic, overwhelming its resources and making it unavailable to users.");
+        addQ(2, "2.0 Threats, Vulnerabilities, and Mitigations", "2.4 Indicators of Malicious Activity", "A network engineer captures local packets and notices that a device is broadcasting spoofed ARP responses across the local subnet. The spoofed packets map the engineer's MAC address to the IP address of the local network's default gateway, forcing all local outbound traffic through the attacker's machine. What network attack is this?", ["On-path attack", "Reflected denial of service", "Credential replay", "Amplified brute force"], 0, "An on-path attack occurs when an attacker positions themselves between two communicating systems to intercept, alter, or monitor traffic.");
+        addQ(2, "2.0 Threats, Vulnerabilities, and Mitigations", "2.4 Indicators of Malicious Activity", "An attacker wants to crack a stolen password hash database. They use a cryptographic attack that leverages the mathematical probability that in a large enough group of random inputs, two different text inputs will eventually produce the exact same hash output. What specific exploit is this technique using?", ["Birthday attack", "Downgrade attack", "Password spraying", "Injection traversal"], 0, "A birthday attack uses the probability theory behind the birthday paradox to find collisions in cryptographic hash functions, making it easier to break password hashes.");
+        addQ(2, "2.0 Threats, Vulnerabilities, and Mitigations", "2.5 Mitigation Techniques", "To protect an enterprise accounting network if a public-facing web server is compromised, a security architect configures firewalls to isolate the networks into separate logical zones. Each zone has strict traffic filtering rules to prevent cross-zone communication. What mitigation technique is this?", ["Segmentation", "Patch management", "Asset decommissioning", "Least privilege model"], 0, "Network segmentation isolates different parts of a network from each other, which reduces the attack surface and prevents attackers from moving laterally if they compromise a system.");
+        addQ(2, "2.0 Threats, Vulnerabilities, and Mitigations", "2.5 Mitigation Techniques", "A security team wants to secure corporate workstations. They install a local utility on each endpoint that monitors running processes, analyzes traffic signatures on the local interface, and automatically blocks unauthorized incoming connections. Which technology meets this requirement?", ["Host-based firewall", "Application allow list", "Network Access Control list", "Honeytoken array"], 0, "A host-based firewall runs directly on an individual endpoint to monitor, filter, and block network traffic based on configured security rules.");
+
+        // ==================== DOMAIN 3.0: SECURITY ARCHITECTURE (13 QUESTIONS) ====================
+        addQ(3, "3.0 Security Architecture", "3.1 Architecture Models", "A cloud customer wants to understand their security boundaries under a provider's Shared Responsibility Model for an Infrastructure as a Service (IaaS) deployment. Which element is the cloud customer solely responsible for securing?", ["Guest operating systems and applications", "Physical building security and data center racks", "Core hypervisor software routing layers", "Storage area network hardware destruction"], 0, "In an IaaS cloud model, the provider handles the physical infrastructure and virtualization layer, while the customer is responsible for managing the guest operating system, application configuration, and network controls.");
+        addQ(3, "3.0 Security Architecture", "3.1 Architecture Models", "A factory uses an industrial control system to manage its assembly line machinery. The system runs on an older real-time operating system (RTOS) that cannot be updated without risking factory downtime. To protect the device, engineers physically isolate it from all corporate networks and the internet. What architectural concept is this?", ["Air-gapped network", "Infrastructure as Code", "Microservices architecture", "Software-defined networking"], 0, "An air-gap is a security measure that physically isolates a secure network or system from any unsecured networks, including the public internet.");
+        addQ(3, "3.0 Security Architecture", "3.1 Architecture Models", "A developer wants to deploy application code inside lightweight, isolated packages that share the host system's operating system kernel rather than installing a full guest operating system for each instance. What virtualization technology should they use?", ["Containerization", "Type-1 hypervisor virtualization", "Serverless architecture design", "Decentralized on-premises scaling"], 0, "Containerization allows applications to run in isolated user spaces called containers that share the host system's operating system kernel, making them highly efficient and lightweight.");
+        addQ(3, "3.0 Security Architecture", "3.1 Architecture Models", "A security architect is evaluating risks across an industrial utility plant that relies heavily on SCADA environments. Which risk characteristic is most commonly found in these industrial control systems?", ["Inability to patch easily due to high uptime needs", "High reliance on short-lived ephemeral credentials", "Frequent automated operating system updates", "Low operational impact if systems fail"], 0, "SCADA and industrial control systems are often highly sensitive to modifications and require constant uptime, making it very difficult to apply regular security patches without risking operational disruptions.");
+        addQ(3, "3.0 Security Architecture", "3.2 Securing Infrastructure", "An administrator needs to deploy a security appliance that inspects network traffic, checks patterns against a signature database, and can drop malicious packets before they enter the internal network. How should this appliance be deployed?", ["Inline as an Intrusion Prevention System (IPS)", "Passive using a network TAP interface", "As a jump server inside a screened subnet", "On a dedicated switch port mirroring interface"], 0, "An IPS must be placed inline with network traffic so that all data flows through the appliance, allowing it to actively block or drop malicious packets before they reach their destination.");
+        addQ(3, "3.0 Security Architecture", "3.2 Securing Infrastructure", "A network engineer wants to build a secure architecture where internal system administrators must first connect to a hardened gateway server inside a screened subnet before managing sensitive internal servers. What is this intermediary gateway server called?", ["Jump server", "Load balancer", "Web application firewall", "Forward proxy server"], 0, "A jump server is a hardened intermediary workstation used by administrators to securely connect to and manage devices located in separate, sensitive network zones.");
+        addQ(3, "3.0 Security Architecture", "3.2 Securing Infrastructure", "An organization wants to secure its local office network switch jacks. The security policy requires all attached devices to authenticate using a digital certificate before the switch port will grant access to internal network resources. Which standard protocol provides this port-based security control?", ["802.1X", "Layer 7 Application Filtering", "Secure Real-Time Transport Protocol", "Split-tunnel IPsec virtualization"], 0, "The IEEE 802.1X standard defines a port-based network access control framework that requires devices to authenticate successfully before they are granted access to a network switch or wireless environment.");
+        addQ(3, "3.0 Security Architecture", "3.2 Securing Infrastructure", "A financial company wants to protect its web platform from application-layer threats like Cross-Site Scripting (XSS) and SQL Injection (SQLi). Which security appliance is explicitly engineered to inspect HTTP/HTTPS payloads and block these attacks?", ["Web Application Firewall (WAF)", "Layer 4 stateless packet filter", "Unified Threat Management appliance", "Passive network TAP sensor"], 0, "A WAF runs at Layer 7 (the Application layer) to inspect HTTP/HTTPS payloads and protect web applications from specialized web attacks like XSS and SQL injection.");
+        addQ(3, "3.0 Security Architecture", "3.3 Data Protection Strategies", "An analyst discovers that a company stores customer credit card numbers inside an internal relational database table in cleartext, without encryption. Which data state is currently exposed without proper security controls?", ["Data at rest", "Data in transit", "Data in use", "Data sovereignty"], 0, "Data at rest refers to data that is physically stored on persistent media, such as hard drives, tapes, or databases, and should be protected using encryption or masking controls.");
+        addQ(3, "3.0 Security Architecture", "3.3 Data Protection Strategies", "A software team needs to share a database table with an external analytics vendor for testing. To protect customer privacy, engineers replace real social security numbers in the data with random, non-reversible characters that preserve the text formatting but have no real meaning. What data protection method did the team use?", ["Data masking", "Data sovereignty tracking", "Full-disk partition encryption", "Digital certificate signing"], 0, "Data masking involves hiding or replacing sensitive data with dummy or simulated values to protect privacy, often used when sharing data for development and testing environments.");
+        addQ(3, "3.0 Security Architecture", "3.4 Resilience & Recovery", "A disaster recovery planner needs to choose an alternative facility to preserve operations if the primary data center fails. The alternate site must have power, cooling, and network links pre-installed, but it does not need to have active server hardware or live data backups ready. What type of recovery site is this?", ["Cold site", "Hot site", "Warm site", "Clustered site"], 0, "A cold site is an alternative facility that provides basic infrastructure (power, cooling, space) but lacks active hardware and data synchronization, making it the slowest and least expensive site type to bring online.");
+        addQ(3, "3.0 Security Architecture", "3.4 Resilience & Recovery", "An organization's business continuity policy states that following an unexpected disaster, systems must be restored to full operation within a maximum time window of four hours. Which metric defines this maximum acceptable duration of system downtime?", ["Recovery Time Objective (RTO)", "Recovery Point Objective (RPO)", "Mean Time Between Failures (MTBF)", "Mean Time to Repair (MTTR)"], 0, "RTO is the maximum targeted duration of time allowed for restoring a business process or system to service after a disaster to avoid severe business impact.");
+        addQ(3, "3.0 Security Architecture", "3.4 Resilience & Recovery", "An administrator configures a server with a group of four hard drives. The storage architecture writes data across all disks using block-level striping and dedicates one drive's worth of space to distributed parity information. This setup allows the server to keep running normally even if one of the hard drives fails completely. What technology is being used?", ["RAID 5", "RAID 0", "RAID 1", "Uninterruptible power supply clustering"], 0, "RAID 5 uses block-level striping with distributed parity spread across three or more drives, providing fault tolerance against a single drive failure without requiring complete drive mirroring.");
+
+        // ==================== DOMAIN 4.0: SECURITY OPERATIONS (20 QUESTIONS) ====================
+        addQ(4, "4.0 Security Operations", "4.1 Resource Hardening", "An administrator configures a corporate mobile device deployment model where employees choose an approved device from a company-provided list. The company purchases and owns the hardware, but allows employees to use it for personal tasks. What deployment model is this?", ["Corporate-Owned, Personally Enabled (COPE)", "Bring Your Own Device (BYOD)", "Choose Your Own Device (CYOD)", "Choose Your Own Infrastructure"], 0, "The COPE model involves the company owning the asset, which allows for robust security control while permitting employees to use the device for personal activities.");
+        addQ(4, "4.0 Security Operations", "4.1 Resource Hardening", "A security engineer runs a code review and notices that a web application takes user entry text and passes it directly to shell execution components without checking for special characters. Which development technique should be implemented to mitigate this risk?", ["Input validation", "Static code signing", "Secure cookie flags", "Sandboxing optimization"], 0, "Input validation checks and sanitizes incoming user data before processing it, preventing common code injection vulnerabilities.");
+        addQ(4, "4.0 Security Operations", "4.2 Asset Management", "An IT department is retiring an old storage array that once held confidential payroll records. To ensure the data cannot be recovered by anyone purchasing the surplus hardware, which asset management step should be performed?", ["Sanitization", "Inventory enumeration", "Classification mapping", "Procurement accounting"], 0, "Data sanitization removes or overwrites data from storage devices so that the information cannot be retrieved or reconstructed using advanced forensic tools.");
+        addQ(4, "4.0 Security Operations", "4.3 Vulnerability Management", "A security team reviews an automated vulnerability scanner report. The report flags a critical unpatched exploit on a server, but a physical inspection reveals that the server was upgraded last month, meaning the scanner flagged a non-existent vulnerability. What classification does this report error fall under?", ["False positive", "False negative", "True positive", "True negative"], 0, "A false positive occurs when a security assessment tool incorrectly flags a benign condition or non-existent issue as an active threat or vulnerability.");
+        addQ(4, "4.0 Security Operations", "4.3 Vulnerability Management", "A security team uses a standard scoring methodology to evaluate a newly discovered software bug. The framework calculates a score between 0.0 and 10.0 based on exploit complexity, access vector, and impact metrics. What standard scoring framework is this?", ["Common Vulnerability Scoring System (CVSS)", "Common Vulnerability Enumeration (CVE)", "Security Content Automation Protocol (SCAP)", "Open Vulnerability Assessment Language (OVAL)"], 0, "CVSS is an industry standard framework used to rate the severity of software vulnerabilities using a standardized scale from 0.0 to 10.0.");
+        addQ(4, "4.0 Security Operations", "4.4 Alerting & Monitoring", "A network engineer wants to configure central log management architecture. They deploy a system that aggregates log files from firewalls, routers, and servers in real time, correlates events, and generates alerts for suspicious activity. What tool fits this description?", ["Security Information and Event Management (SIEM)", "Simple Network Management Protocol (SNMP) traps", "NetFlow analyzer logs", "Vulnerability scanners"], 0, "A SIEM platform aggregates and analyzes log data from across an enterprise infrastructure to provide real-time security monitoring and alerting capabilities.");
+        addQ(4, "4.0 Security Operations", "4.5 Enterprise Capabilities", "An administrator wants to secure outbound employee web traffic. They deploy a central gateway that intercepts client requests, checks URLs against a category block list, and filters malicious web payloads. What technology did they implement?", ["Centralized proxy / Web filter", "Screened subnet firewall", "Host-based intrusion prevention system", "Network Access Control list"], 0, "A centralized proxy server or web gateway filters outbound internet traffic by blocking unauthorized or malicious URLs based on security policies.");
+        addQ(4, "4.0 Security Operations", "4.5 Enterprise Capabilities", "An organization wants to protect its email system from domain spoofing attacks. They publish a DNS record that lists the specific public IP addresses authorized to send emails on behalf of their domain name. What email security protocol is this?", ["Sender Policy Framework (SPF)", "DomainKeys Identified Mail (DKIM)", "Domain-based Message Authentication Reporting and Conformance (DMARC)", "Secure Multipurpose Internet Mail Extensions (S/MIME)"], 0, "SPF allows domain owners to publish a list of authorized mail servers in their DNS records, helping receiving mail servers detect forged sender addresses.");
+        addQ(4, "4.0 Security Operations", "4.6 Identity & Access Management", "A company wants to implement single sign-on (SSO) across its web applications. They use an XML-based open standard framework to securely pass authentication and authorization data tokens between identity providers and service applications. Which standard protocol are they using?", ["Security Assertions Markup Language (SAML)", "Lightweight Directory Access Protocol (LDAP)", "Open Authorization (OAuth)", "Mandatory Access Control (MAC)"], 0, "SAML is an XML-based open standard framework used to exchange authentication and authorization data between an identity provider and a service provider, which enables single sign-on.");
+        addQ(4, "4.0 Security Operations", "4.6 Identity & Access Management", "An access policy determines permission assignments based on matching user attributes (like department and clearance level) with environmental parameters (like time of day and connection location). What access control model is this?", ["Attribute-Based Access Control (ABAC)", "Role-Based Access Control (RBAC)", "Discretionary Access Control (DAC)", "Mandatory Access Control (MAC)"], 0, "ABAC evaluates granular attributes linked to subjects, resources, and environmental conditions to make dynamic access control decisions.");
+        addQ(4, "4.0 Security Operations", "4.7 Automation & Orchestration", "A security operations team uses predefined scripts that automatically isolate a workstation's network port if an endpoint agent alerts on an active malware infection. What is a primary operational benefit of this orchestration technique?", ["Faster reaction time", "Reduced system complexity", "Elimination of software technical debt", "Lower initial licensing costs"], 0, "Automation and orchestration speed up incident response times by programmatically containing threats without waiting for manual human intervention.");
+        addQ(4, "4.0 Security Operations", "4.8 Incident Response", "During an active incident response investigation, an analyst documents a chain of custody for a seized hard drive. What is the primary purpose of maintaining a strict chain of custody record?", ["To preserve evidence integrity for legal proceedings", "To calculate the incident's root cause timeline", "To accelerate the system eradication phase", "To optimize backup recovery objectives"], 0, "A chain of custody provides a verifiable chronological log of who collected, handled, and accessed physical evidence, ensuring its integrity and admissibility in legal environments.");
+        addQ(4, "4.0 Security Operations", "4.9 Data Source Investigations", "A security analyst needs to review a full history of inbound and outbound connections to a database server. The log must contain raw connection metadata like source IP, destination IP, port numbers, and packet volume. Which data source provides this information?", ["NetFlow logs", "Vulnerability scans", "Application code signing indexes", "Group Policy logs"], 0, "NetFlow logs provide detailed network traffic metadata, capturing source and destination addresses, ports, and packet volume metrics to support security analysis.");
+        addQ(4, "4.0 Security Operations", "4.1 Resource Hardening", "An IT department uses configuration templates to configure all new enterprise web servers. These templates disable default accounts, close unused service ports, and turn off legacy protocols. What security methodology is this?", ["Establishing a secure baseline", "Sideloading patch validation", "Implementing input validation filtering", "Conducting a dynamic analysis scan"], 0, "Establishing a secure baseline involves configuring systems to an approved security standard by removing unneeded software and hardening configurations before deployment.");
+        addQ(4, "4.0 Security Operations", "4.3 Vulnerability Management", "An organization sets up an online portal where external security researchers can safely report discovered security flaws directly to the company's engineering team in exchange for financial rewards. What is this program called?", ["Bug bounty program", "Vulnerability prioritization matrix", "Static application code scan", "Dark web threat intelligence feed"], 0, "A bug bounty program incentivizes external security researchers to responsibly find and report system vulnerabilities to an organization in exchange for recognition or compensation.");
+        addQ(4, "4.0 Security Operations", "4.4 Alerting & Monitoring", "A technician wants to verify that system configurations match security baseline standards. They configure a tool that checks system settings against industry benchmarks without deploying permanent local software packages on each server. What configuration architecture is this?", ["Agentless scanning", "Agent-based monitoring", "Antivirus log aggregation", "NetFlow packet capture filtering"], 0, "Agentless scanning relies on remote connections using standard management protocols to assess system configurations without requiring local software agents to be installed on each endpoint.");
+        addQ(4, "4.0 Security Operations", "4.5 Enterprise Capabilities", "An enterprise security solution monitors workstation endpoints for suspicious behaviors like unauthorized registry changes or execution of malicious commands. If an anomaly is found, the tool can automatically isolate the machine from the network. What technology is this?", ["Endpoint Detection and Response (EDR)", "Web Application Firewall (WAF)", "File Integrity Monitoring (FIM)", "Domain-based Message Authentication"], 0, "EDR solutions provide continuous monitoring and analysis of workstation endpoints to detect, investigate, and automatically respond to advanced threats.");
+        addQ(4, "4.0 Security Operations", "4.5 Enterprise Capabilities", "A security engineer deploys an integrity monitoring utility to protect system files. The software calculates cryptographic hashes of critical operating system files and alerts administrators if any files are modified without authorization. What tool did they deploy?", ["File Integrity Monitoring (FIM)", "Network Access Control (NAC)", "Sender Policy Framework (SPF)", "Extended Detection and Response (XDR)"], 0, "FIM monitors critical operating system and application files for unauthorized modifications by comparing current file states against a trusted cryptographic baseline.");
+        addQ(4, "4.0 Security Operations", "4.8 Incident Response", "A security team identifies an ongoing cyberattack on a database server. They isolate the affected network subnet to prevent the threat from spreading to other systems while preserving the server's running memory state for analysis. Which incident response phase is this?", ["Containment", "Preparation", "Eradication", "Lessons learned"], 0, "The containment phase focuses on isolating compromised or infected systems to limit the impact of an incident and prevent the threat from spreading further across the network.");
+        addQ(4, "4.0 Security Operations", "4.9 Data Source Investigations", "A forensic investigator wants to review system events on a Windows domain server. They need to look for a log of successful and failed user account authentication attempts. Which specific log should they inspect?", ["Security log", "System log", "Application log", "Setup log"], 0, "The Windows Security log records security-related events, such as account logons, privilege use, and resource access, based on configured audit policies.");
+
+        // ==================== DOMAIN 5.0: SECURITY PROGRAM MANAGEMENT & OVERSIGHT (14 QUESTIONS) ====================
+        addQ(5, "5.0 Security Program Management and Oversight", "5.1 Security Governance", "An organization develops an administrative document that defines the rules and guidelines for how employees may use corporate hardware, networks, and internet resources. The document states that personal web browsing is permitted during breaks, but downloading executable files is prohibited. What document is this?", ["Acceptable Use Policy (AUP)", "Disaster Recovery Plan (DRP)", "Service Level Agreement (SLA)", "Business Partners Agreement (BPA)"], 0, "An AUP is a governance document that outlines the rules, responsibilities, and appropriate behaviors for employees when using an organization's technology assets.");
+        addQ(5, "5.0 Security Program Management and Oversight", "5.1 Security Governance", "A corporate data governance policy describes roles for handling data. A specific employee is responsible for managing the technical security controls, access permissions, and backup schedules for a dataset according to rules set by the business unit director. What data role does this employee have?", ["Custodian / Steward", "Owner", "Controller", "Processor"], 0, "Data custodians or stewards are responsible for the technical management, maintenance, protection, and operational security of assets based on data owner guidelines.");
+        addQ(5, "5.0 Security Program Management and Oversight", "5.2 Risk Process", "An organization's risk management team uses a quantitative analysis methodology to assess a potential data center flood risk. The team determines that a major flood event occurs once every 20 years. What risk analysis metric does this frequency value represent?", ["Annualized Rate of Occurrence (ARO)", "Single Loss Expectancy (SLE)", "Annualized Loss Expectancy (ALE)", "Exposure Factor (EF)"], 0, "ARO represents the estimated statistical frequency or number of times an unexpected threat event is expected to occur within a one-year period.");
+        addQ(5, "5.0 Security Program Management and Oversight", "5.2 Risk Process", "A company calculates the potential financial impact of a server hardware failure. The replacement cost of the server hardware is $10,000, and a total failure event is expected to happen once every 5 years. What is the calculated Annualized Loss Expectancy (ALE) for this risk?", ["$2,000", "$10,000", "$5,000", "$50,000"], 0, "ALE is calculated by multiplying the Single Loss Expectancy (SLE) by the Annualized Rate of Occurrence (ARO). Here, $10,000 (SLE) times 0.2 (ARO, or 1/5) equals an ALE of $2,000.");
+        addQ(5, "5.0 Security Program Management and Oversight", "5.2 Risk Process", "An organization reviews its risk register and decides to purchase a cyber insurance policy to cover potential financial losses from ransomware extortion attacks. Which risk management strategy is the organization using?", ["Transfer", "Accept", "Avoid", "Mitigate"], 0, "Risk transference shifts the financial burden of a risk or loss to a third party, such as an insurance provider, usually in exchange for a premium payment.");
+        addQ(5, "5.0 Security Program Management and Oversight", "5.3 Third-Party Risk", "A security manager is negotiating a contract with a new cloud software vendor. They want to include a clause that legally establishes the minimum acceptable uptime performance percentages, support response times, and financial penalties for service outages. What document should contain these terms?", ["Service-Level Agreement (SLA)", "Non-Disclosure Agreement (NDA)", "Memorandum of Understanding (MOU)", "Master Service Agreement (MSA)"], 0, "An SLA is a formal contract between a service provider and a customer that specifies service performance metrics, availability guarantees, and responsibilities.");
+        addQ(5, "5.0 Security Program Management and Oversight", "5.3 Third-Party Risk", "An enterprise wants to assess a key vendor's internal security controls. They review a contract clause that grants them the legal right to hire an independent third-party auditor to inspect the vendor's physical data centers and network configurations once a year. What is this clause called?", ["Right-to-audit clause", "Rules of engagement", "Service-level objective", "Attestation framework"], 0, "A right-to-audit clause is a contractual provision that grants a customer the authority to review and audit a vendor's internal operations and security controls to verify compliance.");
+        addQ(5, "5.0 Security Program Management and Oversight", "5.4 Effective Compliance", "A healthcare provider fails an external data compliance audit because patient medical records were transmitted across networks without encryption. The government compliance agency issues a formal notice ordering the provider to pay $150,000 for violating regulatory rules. What consequence of non-compliance does this payment represent?", ["Fines", "Sanctions", "Reputational damage", "Loss of license"], 0, "Fines are monetary penalties imposed by regulatory bodies or government agencies on organizations that fail to comply with legal mandates.");
+        addQ(5, "5.0 Security Program Management and Oversight", "5.4 Effective Compliance", "A global consumer company updates its privacy policy to comply with regional privacy rules. The policy now allows European customers to request that all of their personal account information and purchase history be deleted from the company's databases. What privacy concept does this match?", ["Right to be forgotten", "Data sovereignty mapping", "Due diligence validation", "Processor attestation"], 0, "The right to be forgotten (or right to erasure) allows individuals to request that an organization delete their personal data from its storage systems under privacy laws like GDPR.");
+        addQ(5, "5.0 Security Program Management and Oversight", "5.5 Audits & Assessments", "An organization's internal audit committee performs an independent review of firewall configurations to verify that access control lists match the company's security policy. What type of assessment is this?", ["Internal audit", "External assessment", "Regulatory examination", "Third-party assessment"], 0, "Internal audits are conducted by an organization's own personnel or internal audit committees to evaluate compliance, internal controls, and risk management processes.");
+        addQ(5, "5.0 Security Program Management and Oversight", "5.5 Audits & Assessments", "A security assessment firm is hired to run a penetration test against an enterprise web application. The testing team is given the application's URL, but is not provided with any architecture diagrams, source code, or internal credentials before starting their assessment. What testing environment model is this?", ["Unknown environment", "Known environment", "Partially known environment", "Integrated environment"], 0, "An unknown environment test (historically called black-box testing) provides testers with no prior insider knowledge or technical information about the target system infrastructure before the assessment.");
+        addQ(5, "5.0 Security Program Management and Oversight", "5.6 Awareness Practices", "The security team launches an internal campaign where fake phishing emails are sent to employees to track click rates and improve recognition of suspicious links. What type of security awareness practice is this?", ["Phishing campaign", "Operational risk register assessment", "Qualitative impact analysis", "Situational sandbox simulation"], 0, "Phishing campaigns send simulated phishing emails to employees to measure awareness, test behavior, and identify users who need additional training.");
+        addQ(5, "5.0 Security Program Management and Oversight", "5.1 Security Governance", "An organization sets up a senior-level steering committee composed of business executives and IT security leaders. The committee meets quarterly to align the information security program with overall business objectives and approve project budgets. What element of effective security governance does this represent?", ["Governance structure", "Standard operating procedure", "Regulatory compliance reporting", "Acceptable use enforcement"], 0, "Governance structures, such as boards and committees, provide senior oversight, leadership, and strategic alignment for an organization's information security program.");
+        addQ(5, "5.0 Security Program Management and Oversight", "5.2 Risk Process", "An organization completes a business impact analysis (BIA) for a critical web application. The analysis determines that database transactions must be backed up frequently enough to ensure that if a system failure occurs, no more than one hour's worth of business data is lost. Which metric defines this maximum acceptable data loss window?", ["Recovery Point Objective (RPO)", "Recovery Time Objective (RTO)", "Mean Time to Repair (MTTR)", "Mean Time Between Failures (MTBF)"], 0, "RPO defines the maximum acceptable age of data that can be lost from backup storage during an unexpected system outage, measuring data loss thresholds rather than recovery time.");
+
+        // Engine State Variables
+        let activeQuestions = [];
+        let cursorIdx = 0;
+        let userResponses = {}; 
+        let reviewFlags = {}; 
+        let remainingSeconds = 90 * 60; 
+        let timerClock = null;
+
+        // Front-Page Launch Timer Variables
+        let launchSeconds = 5 * 60; // 5 minutes
+        let launchTimerClock = null;
+
+        // Dynamic Shuffled State for PBQs
+        let pbq1ShuffledCmds = [];
+        let pbq2ShuffledDropdowns = { targets: [], attacks: [], remediations: [] };
+        let pbq3ShuffledOptions = {
+            vpn1: { phase1: {}, phase2: {} },
+            vpn2: { phase1: {}, phase2: {} }
+        };
+
+        // PBQ Master Answers & Schema for PBQ 3
+        const vpnMasterData = {
+            vpn1: {
+                name: "VPN Concentrator 1 (Columbus Site)",
+                phase1: {
+                    "Peer IP": ["5.5.5.20/24", ["192.168.1.0/24", "5.5.5.20/24", "192.168.2.0/24", "5.5.5.10/24"]],
+                    "Auth Method": ["PSK", ["PSK", "RADIUS", "Enterprise"]],
+                    "Negotiation Mode": ["Main", null],
+                    "Encryption Algorithm": ["AES 256", ["Blowfish", "3DES", "AES 256", "DES"]],
+                    "Hash Algorithm": ["SHA 256", ["SHA1", "SHA 256", "MD5"]],
+                    "DH Key Group": ["14", null]
+                },
+                phase2: {
+                    "Mode": ["Tunnel", null],
+                    "Protocol": ["ESP", ["ESP", "AH"]],
+                    "Encryption Algorithm": ["AES 256", ["AES 256", "Blowfish", "3DES", "DES"]],
+                    "Hash Algorithm": ["SHA 256", ["SHA1", "MD5", "SHA 256"]],
+                    "Local Net/Mask": ["192.168.1.0/24", ["192.168.1.0/24", "5.5.5.10/24", "192.168.2.0/24", "5.5.5.20/24"]],
+                    "Remote Net/Mask": ["192.168.2.0/24", ["192.168.1.0/24", "5.5.5.10/24", "192.168.2.0/24", "5.5.5.20/24"]]
+                }
+            },
+            vpn2: {
+                name: "VPN Concentrator 2 (Dallas Site)",
+                phase1: {
+                    "Peer IP": ["5.5.5.10/24", ["5.5.5.10/24", "192.168.1.0/24", "5.5.5.20/24", "192.168.2.0/24"]],
+                    "Auth Method": ["PSK", ["PSK", "RADIUS", "Enterprise"]],
+                    "Negotiation Mode": ["Main", null],
+                    "Encryption Algorithm": ["AES 256", ["AES 256", "Blowfish", "3DES", "DES"]],
+                    "Hash Algorithm": ["SHA 256", ["SHA 256", "SHA1", "MD5"]],
+                    "DH Key Group": ["14", null]
+                },
+                phase2: {
+                    "Mode": ["Tunnel", null],
+                    "Protocol": ["ESP", ["ESP", "AH"]],
+                    "Encryption Algorithm": ["AES 256", ["AES 256", "Blowfish", "3DES", "DES"]],
+                    "Hash Algorithm": ["SHA 256", ["SHA 256", "SHA1", "MD5"]],
+                    "Local Net/Mask": ["192.168.2.0/24", ["5.5.5.20/24", "192.168.2.0/24", "5.5.5.10/24", "192.168.1.0/24"]],
+                    "Remote Net/Mask": ["192.168.1.0/24", ["5.5.5.10/24", "192.168.1.0/24", "192.168.2.0/24", "5.5.5.20/24"]]
+                }
+            }
+        };
+
+        let pbqState = {
+            1: { slots: { 1: null, 2: null, 3: null, 4: null, 5: null, 6: null } },
+            2: { choices: [
+                { target: "", attack: "", remed: "" },
+                { target: "", attack: "", remed: "" },
+                { target: "", attack: "", remed: "" },
+                { target: "", attack: "", remed: "" }
+            ]},
+            3: {
+                vpn1: { phase1: {}, phase2: {} },
+                vpn2: { phase1: {}, phase2: {} }
+            },
+            4: { status: { s1: "", s2: "", s3: "", s4: "", s5: "" }, visited: {} }
+        };
+
+        let activeModalTarget = { vpnKey: null, phase: 1 };
+
+        // Front-Page Launch Timer Countdown Handler
+        function initLaunchTimer() {
+            clearInterval(launchTimerClock);
+            launchTimerClock = setInterval(() => {
+                launchSeconds--;
+                if (launchSeconds <= 0) {
+                    clearInterval(launchTimerClock);
+                    startExamEngine();
+                } else {
+                    let mins = Math.floor(launchSeconds / 60);
+                    let secs = launchSeconds % 60;
+                    const display = document.getElementById('launch-timer-display');
+                    if (display) {
+                        display.innerText = (mins < 10 ? "0" : "") + mins + ":" + (secs < 10 ? "0" : "") + secs;
+                    }
+                }
+            }, 1000);
+        }
+
+        function startExamEngine() {
+            // Stop launch countdown timer
+            clearInterval(launchTimerClock);
+
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('exam-header').classList.remove('hidden');
+            document.getElementById('exam-engine').classList.remove('hidden');
+
+            activeQuestions = JSON.parse(JSON.stringify(staticQuestionBank));
+            
+            // Randomize multiple-choice options (questions 5-74)
+            for (let idx = 4; idx < activeQuestions.length; idx++) {
+                let q = activeQuestions[idx];
+                let optionsList = q.options.map((opt, oIndex) => {
+                    return { text: opt, originalIndex: oIndex };
+                });
+                
+                shuffleArray(optionsList);
+                
+                q.options = optionsList.map(o => o.text);
+                q.keyIndex = optionsList.findIndex(o => o.originalIndex === q.keyIndex);
+            }
+
+            // Shuffle PBQ 1 Commands
+            const rawPbq1Cmds = [
+                { id: 'c1', text: 'ssh-keygen -t ed25519 -a 64 -f "$env:USERPROFILE\\.ssh\\mint_ed25519" -C "windows-to-mint"' },
+                { id: 'c2', text: 'ssh-copy-id -i "$env:USERPROFILE\\.ssh\\mint_ed25519.pub" student@192.168.1.50' },
+                { id: 'c3', text: 'ssh -i "$env:USERPROFILE\\.ssh\\mint_ed25519" student@192.168.1.50' },
+                { id: 'c4', text: 'ssh -vvv -i "$env:USERPROFILE\\.ssh\\mint_ed25519" student@192.168.1.50' },
+                { id: 'c5', text: 'chmod 777 ~/.ssh/authorized_keys' },
+                { id: 'c6', text: 'scp "$env:USERPROFILE\\.ssh\\mint_ed25519.pub" student@192.168.1.50:~/.ssh/authorized_keys' },
+                { id: 'c7', text: 'Get-Content "$env:USERPROFILE\\.ssh\\mint_ed25519.pub"' },
+                { id: 'c8', text: 'mkdir -p ~/.ssh' },
+                { id: 'c9', text: 'ssh student@192.168.1.50' },
+                { id: 'c10', text: 'chmod 600 ~/.ssh/authorized_keys' }
+            ];
+            pbq1ShuffledCmds = shuffleArray([...rawPbq1Cmds]);
+
+            // Shuffle PBQ 2 Options
+            const targets = ["Keyboard Driver", "File System", "Browser", "OS", "BIOS", "RAM", "NIC", "GPU"];
+            const attacks = ["Keylogger", "Ransomware", "Adware", "Rootkit", "Logic Bomb", "Worm", "Trojan", "RAT"];
+            const remediations = ["Anti-keylogger", "Offline backups", "Anti-adware tool", "Reimage OS", "Replace Hard Drive", "Reset Router", "Install Firewall"];
+
+            pbq2ShuffledDropdowns.targets = shuffleArray([...targets]);
+            pbq2ShuffledDropdowns.attacks = shuffleArray([...attacks]);
+            pbq2ShuffledDropdowns.remediations = shuffleArray([...remediations]);
+
+            // Shuffle PBQ 3 Dropdown Options
+            ['vpn1', 'vpn2'].forEach(vKey => {
+                ['phase1', 'phase2'].forEach(pKey => {
+                    let fields = vpnMasterData[vKey][pKey];
+                    pbq3ShuffledOptions[vKey][pKey] = {};
+                    Object.entries(fields).forEach(([fName, [correct, optionsArr]]) => {
+                        if (optionsArr) {
+                            pbq3ShuffledOptions[vKey][pKey][fName] = shuffleArray([...optionsArr]);
+                        }
+                    });
+                });
+            });
+
+            cursorIdx = 0;
+            userResponses = {};
+            reviewFlags = {};
+            
+            renderActiveItem();
+            initiateTimerCountdown();
+        }
+
+        function initiateTimerCountdown() {
+            clearInterval(timerClock);
+            timerClock = setInterval(() => {
+                remainingSeconds--;
+                if (remainingSeconds <= 0) {
+                    clearInterval(timerClock);
+                    alert("Time expired. Submitting your responses.");
+                    processFinalSubmission();
+                }
+                
+                let mins = Math.floor(remainingSeconds / 60);
+                let secs = remainingSeconds % 60;
+                document.getElementById('timer-display').innerText = 
+                    (mins < 10 ? "0" : "") + mins + ":" + (secs < 10 ? "0" : "") + secs;
+            }, 1000);
+        }
+
+        function renderActiveItem() {
+            const q = activeQuestions[cursorIdx];
+            document.getElementById('question-counter').innerText = `Question ${cursorIdx + 1} of ${activeQuestions.length}`;
+            
+            const fBtn = document.getElementById('flag-toggle');
+            if (reviewFlags[cursorIdx]) {
+                fBtn.classList.add('flagged');
+            } else {
+                fBtn.classList.remove('flagged');
+            }
+
+            const targetZone = document.getElementById('active-question-zone');
+            
+            if (q.isPBQ) {
+                targetZone.innerHTML = `
+                    <div class="question-meta">${q.domainName} — Objective ${q.objective} <span class="pbq-badge">PBQ (10 Pts)</span></div>
+                    <div class="question-text">${q.text}</div>
+                    <div id="pbq-interactive-container"></div>
+                `;
+                renderPBQInterface(q.pbqId);
+            } else {
+                targetZone.innerHTML = `
+                    <div class="question-meta">${q.domainName} — Objective ${q.objective}</div>
+                    <div class="question-text">${q.text}</div>
+                    <ul class="options-list" id="opts-list-box"></ul>
+                `;
+
+                const optsBox = document.getElementById('opts-list-box');
+                q.options.forEach((optStr, oIdx) => {
+                    const li = document.createElement('li');
+                    li.className = "option-item";
+                    
+                    const label = document.createElement('label');
+                    label.className = "option-label";
+                    
+                    const radio = document.createElement('input');
+                    radio.type = "radio";
+                    radio.name = "current-choice";
+                    radio.value = oIdx;
+                    if (userResponses[cursorIdx] === oIdx) {
+                        radio.checked = true;
+                    }
+                    
+                    radio.onclick = () => {
+                        userResponses[cursorIdx] = oIdx;
+                    };
+
+                    label.appendChild(radio);
+                    label.appendChild(document.createTextNode(optStr));
+                    li.appendChild(label);
+                    optsBox.appendChild(li);
+                });
+            }
+
+            document.getElementById('prev-btn').disabled = (cursorIdx === 0);
+            document.getElementById('next-btn').innerText = (cursorIdx === activeQuestions.length - 1) ? "Review Screen" : "Next";
+        }
+
+        // ==================== PBQ INTERFACE RENDERERS ====================
+        function renderPBQInterface(pbqId) {
+            const container = document.getElementById('pbq-interactive-container');
+            
+            if (pbqId === 1) {
+                // PBQ 1: SSH Drag and Drop with 6 Slots
+                let html = `
+                    <div class="pbq-container">
+                        <div class="pbq-layout">
+                            <div class="pbq-panel">
+                                <div class="pbq-panel-head">Available Commands (Click to Place)</div>
+                                <div class="pbq-bank" id="cmd-bank">`;
+                
+                pbq1ShuffledCmds.forEach(c => {
+                    let isUsed = Object.values(pbqState[1].slots).includes(c.id);
+                    html += `<div class="pbq-cmd ${isUsed ? 'used' : ''}" onclick="clickPBQ1Cmd('${c.id}')">${c.text}</div>`;
+                });
+
+                html += `       </div>
+                            </div>
+                            <div class="pbq-panel">
+                                <div class="pbq-panel-head">SSH Client Workflow Sequence</div>
+                                <div class="pbq-workflow">`;
+                
+                for (let s = 1; s <= 6; s++) {
+                    let currentCmdId = pbqState[1].slots[s];
+                    let cmdObj = pbq1ShuffledCmds.find(c => c.id === currentCmdId);
+                    let displayTxt = cmdObj ? cmdObj.text : "<i>Empty Slot — Click command on left to insert</i>";
+                    html += `
+                        <div class="pbq-slot" onclick="clearPBQ1Slot(${s})">
+                            <span class="pbq-slot-label">Step ${s}:</span>
+                            <div style="flex:1; font-size:12px;">${displayTxt}</div>
+                        </div>`;
+                }
+
+                html += `       </div>
+                            </div>
+                        </div>
+                    </div>`;
+                container.innerHTML = html;
+            } 
+            else if (pbqId === 2) {
+                // PBQ 2: Malware Dropdowns
+                const scenarios = [
+                    "A hidden program records keystrokes silently in the background.",
+                    "A malicious program encrypts your files and demands payment.",
+                    "Unwanted popups and browser redirects appear constantly after installing software.",
+                    "Malware installs itself deep in the OS and hides from standard detection tools."
+                ];
+
+                let html = `<div class="pbq-container">`;
+                scenarios.forEach((desc, idx) => {
+                    let saved = pbqState[2].choices[idx];
+                    html += `
+                        <div class="pbq-card">
+                            <div class="pbq-card-desc">Scenario ${idx + 1}: ${desc}</div>
+                            <div class="pbq-dropdown-grid">
+                                <label>Target System
+                                    <select onchange="updatePBQ2(${idx}, 'target', this.value)">
+                                        <option value="">-- Select --</option>
+                                        ${pbq2ShuffledDropdowns.targets.map(t => `<option value="${t}" ${saved.target === t ? 'selected' : ''}>${t}</option>`).join('')}
+                                    </select>
+                                </label>
+                                <label>Attack Identified
+                                    <select onchange="updatePBQ2(${idx}, 'attack', this.value)">
+                                        <option value="">-- Select --</option>
+                                        ${pbq2ShuffledDropdowns.attacks.map(a => `<option value="${a}" ${saved.attack === a ? 'selected' : ''}>${a}</option>`).join('')}
+                                    </select>
+                                </label>
+                                <label>Best Remediation
+                                    <select onchange="updatePBQ2(${idx}, 'remed', this.value)">
+                                        <option value="">-- Select --</option>
+                                        ${pbq2ShuffledDropdowns.remediations.map(r => `<option value="${r}" ${saved.remed === r ? 'selected' : ''}>${r}</option>`).join('')}
+                                    </select>
+                                </label>
+                            </div>
+                        </div>`;
+                });
+                html += `</div>`;
+                container.innerHTML = html;
+            }
+            else if (pbqId === 3) {
+                // PBQ 3: Site-to-Site VPN Topology Diagram
+                let html = `
+                    <div class="pbq-container" style="text-align:center;">
+                        <p style="font-size:13px; color:#475569; margin-bottom:15px; font-weight:bold;">
+                            Click either VPN Concentrator in the topology diagram below to open its configuration dialog box:
+                        </p>
+                        
+                        <!-- Site-to-Site VPN SVG Diagram -->
+                        <div style="background:#ffffff; border:1px solid #cbd5e1; border-radius:6px; padding:15px; display:inline-block; max-width:100%;">
+                            <svg viewBox="0 0 800 180" width="100%" height="200" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <marker id="arrow" markerWidth="8" markerHeight="8" refX="5" refY="4" orient="auto">
+                                        <path d="M0,0 L8,4 L0,8 z" fill="#475569" />
+                                    </marker>
+                                </defs>
+                                <!-- Columbus Site -->
+                                <polygon points="120,30 170,0 220,30" fill="#94a3b8" stroke="#334155" />
+                                <rect x="120" y="30" width="100" height="45" fill="#e2e8f0" stroke="#334155" />
+                                <text x="170" y="50" text-anchor="middle" font-size="11" font-weight="bold">Columbus Site</text>
+                                <text x="170" y="63" text-anchor="middle" font-size="10">192.168.1.0/24</text>
+                                <line x1="170" y1="75" x2="170" y2="95" stroke="#334155" stroke-width="2" marker-end="url(#arrow)" />
+                                
+                                <!-- VPN1 Clickable -->
+                                <g class="svg-clickable" onclick="openVPNModalDialog('vpn1', 1)">
+                                    <rect x="120" y="95" width="100" height="55" fill="#bbf7d0" stroke="#16a34a" rx="4" />
+                                    <text x="170" y="120" text-anchor="middle" font-size="12" font-weight="bold" fill="#14532d">VPN1</text>
+                                    <text x="170" y="135" text-anchor="middle" font-size="10" fill="#14532d">5.5.5.10/24</text>
+                                </g>
+
+                                <!-- Cloud / Internet Connection -->
+                                <line x1="220" y1="122" x2="580" y2="122" stroke="#64748b" stroke-dasharray="5,5" stroke-width="2" />
+                                <circle cx="400" cy="122" r="22" fill="#e0f2fe" stroke="#0284c7" />
+                                <text x="400" y="126" text-anchor="middle" font-size="11" font-weight="bold" fill="#0369a1">Internet</text>
+
+                                <!-- VPN2 Clickable -->
+                                <g class="svg-clickable" onclick="openVPNModalDialog('vpn2', 1)">
+                                    <rect x="580" y="95" width="100" height="55" fill="#bbf7d0" stroke="#16a34a" rx="4" />
+                                    <text x="630" y="120" text-anchor="middle" font-size="12" font-weight="bold" fill="#14532d">VPN2</text>
+                                    <text x="630" y="135" text-anchor="middle" font-size="10" fill="#14532d">5.5.5.20/24</text>
+                                </g>
+
+                                <!-- Dallas Site -->
+                                <line x1="630" y1="75" x2="630" y2="95" stroke="#334155" stroke-width="2" marker-end="url(#arrow)" />
+                                <polygon points="580,30 630,0 680,30" fill="#94a3b8" stroke="#334155" />
+                                <rect x="580" y="30" width="100" height="45" fill="#e2e8f0" stroke="#334155" />
+                                <text x="630" y="50" text-anchor="middle" font-size="11" font-weight="bold">Dallas Site</text>
+                                <text x="630" y="63" text-anchor="middle" font-size="10">192.168.2.0/24</text>
+                            </svg>
+                        </div>
+                    </div>`;
+                container.innerHTML = html;
+            }
+            else if (pbqId === 4) {
+                // PBQ 4: Full Log Output Integration
+                const logs = {
+                    s1: { title: 'Log: 10.20.2.15', text: `6/2/2025 14:30  Info  Scheduled scan initiated
+6/2/2025 14:31  Info  Checking for update
+6/2/2025 14:32  Info  No update available
+6/2/2025 14:33  Info  Checking for definition update
+6/2/2025 14:34  Info  No definition update available
+6/2/2025 14:35  Info  Scan type = full
+6/2/2025 14:36  Info  Scan start
+6/2/2025 14:37  Info  Scanning system files
+6/2/2025 14:38  Info  Scanning temporary files
+6/2/2025 14:39  Info  Scanning services
+6/2/2025 14:40  Info  Scanning boot sector
+6/2/2025 14:41  Info  Scan complete
+6/2/2025 14:42  Info  Files removed: 0
+6/2/2025 14:43  Info  Files quarantined: 0
+6/2/2025 14:44  Info  Boot sector: clean
+6/2/2025 14:45  Info  Next scheduled scan: 6/3/2025 14:30
+6/3/2025 14:30  Info  Scheduled scan initiated
+6/3/2025 14:31  Info  Checking for update
+6/3/2025 14:32  Info  No update available
+6/3/2025 14:33  Info  Checking for definition update
+6/3/2025 14:34  Info  Update available v10.2.3.4440
+6/3/2025 14:35  Info  Downloading update
+6/3/2025 14:36  Info  Definition update complete
+6/3/2025 14:35  Info  Scan type = full
+6/3/2025 14:36  Info  Scan start
+6/3/2025 14:37  Info  Scanning system files
+6/3/2025 14:37  Warn  File found svch0st.exe match definition v10.2.3.4440
+6/3/2025 14:37  Warn  File quarantined svch0st.exe
+6/3/2025 14:38  Info  Scanning temporary files
+6/3/2025 14:39  Info  Scanning services
+6/3/2025 14:40  Info  Scanning boot sector
+6/3/2025 14:41  Info  Scan complete
+6/3/2025 14:42  Info  Files removed: 0
+6/3/2025 14:43  Info  Files quarantined: 1
+6/3/2025 14:44  Info  Boot sector: clean
+6/3/2025 14:45  Info  Next scheduled scan: 6/4/2025 14:30` },
+                    s2: { title: 'Log: 10.20.2.25', text: `6/2/2025 14:30  Info  Scheduled scan initiated
+6/2/2025 14:31  Info  Checking for update
+6/2/2025 14:32  Info  No update available
+6/2/2025 14:33  Info  Checking for definition update
+6/2/2025 14:34  Info  No definition update available
+6/2/2025 14:35  Info  Scan type = full
+6/2/2025 14:36  Info  Scan start
+6/2/2025 14:37  Info  Scanning system files
+6/2/2025 14:38  Info  Scanning temporary files
+6/2/2025 14:39  Info  Scanning services
+6/2/2025 14:40  Info  Scanning boot sector
+6/2/2025 14:41  Info  Scan complete
+6/2/2025 14:42  Info  Files removed: 0
+6/2/2025 14:43  Info  Files quarantined: 0
+6/2/2025 14:44  Info  Boot sector: clean
+6/2/2025 14:45  Info  Next scheduled scan: 6/3/2025 14:30
+6/3/2025 14:30  Info  Scheduled scan initiated
+6/3/2025 14:31  Info  Checking for update
+6/3/2025 14:32  Info  No update available
+6/3/2025 14:33  Info  Checking for definition update
+6/3/2025 14:34  Error Unable to reach update server
+6/3/2025 14:35  Info  Scan type = full
+6/3/2025 14:36  Info  Scan start
+6/3/2025 14:37  Info  Scanning system files
+6/3/2025 14:37  Warn  File svch0st.exe match heuristic pattern 0c09488c08d0f3k
+6/3/2025 14:37  Error Unable to quarantine file svch0st.exe
+6/3/2025 14:38  Info  Scanning temporary files
+6/3/2025 14:39  Info  Scanning services
+6/3/2025 14:40  Info  Scanning boot sector
+6/3/2025 14:41  Info  Scan complete
+6/3/2025 14:42  Info  Files removed: 0
+6/3/2025 14:43  Info  Files quarantined: 0
+6/3/2025 14:43  Warn  File quarantine file
+6/3/2025 14:44  Info  Boot sector: clean
+6/3/2025 14:45  Info  Next scheduled scan: 6/4/2025 14:30` },
+                    s3: { title: 'Log: 192.168.30.15', text: `6/2/2025 14:30  Info  Scheduled scan initiated
+6/2/2025 14:31  Info  Checking for update
+6/2/2025 14:32  Info  No update available
+6/2/2025 14:33  Info  Checking for definition update
+6/2/2025 14:34  Info  No definition update available
+6/2/2025 14:35  Info  Scan type = full
+6/2/2025 14:36  Info  Scan start
+6/2/2025 14:37  Info  Scanning system files
+6/2/2025 14:38  Info  Scanning temporary files
+6/2/2025 14:39  Info  Scanning services
+6/2/2025 14:40  Info  Scanning boot sector
+6/2/2025 14:41  Info  Scan complete
+6/2/2025 14:42  Info  Files removed: 0
+6/2/2025 14:43  Info  Files quarantined: 0
+6/2/2025 14:44  Info  Boot sector: clean
+6/2/2025 14:45  Info  Next scheduled scan: 6/3/2025 14:30
+6/3/2025 2:31   Warn  Scheduled scan disabled by process svch0st.exe
+6/3/2025 2:32   Warn  Scheduled update disabled by process svch0st.exe` },
+                    s4: { title: 'Log: 192.168.30.25', text: `6/2/2025 14:30  Info  Scheduled scan initiated
+6/2/2025 14:31  Info  Checking for update
+6/2/2025 14:32  Info  No update available
+6/2/2025 14:33  Info  Checking for definition update
+6/2/2025 14:34  Info  No definition update available
+6/2/2025 14:35  Info  Scan type = full
+6/2/2025 14:36  Info  Scan start
+6/2/2025 14:37  Info  Scanning system files
+6/2/2025 14:38  Info  Scanning temporary files
+6/2/2025 14:39  Info  Scanning services
+6/2/2025 14:40  Info  Scanning boot sector
+6/2/2025 14:41  Info  Scan complete
+6/2/2025 14:42  Info  Files removed: 0
+6/2/2025 14:43  Info  Files quarantined: 0
+6/2/2025 14:44  Info  Boot sector: clean
+6/2/2025 14:45  Info  Next scheduled scan: 6/3/2025 14:30
+6/3/2025 14:30  Info  Scheduled scan initiated
+6/3/2025 14:31  Info  Checking for update
+6/3/2025 14:32  Info  No update available
+6/3/2025 14:33  Info  Checking for definition update
+6/3/2025 14:34  Info  Update available v10.2.3.4440
+6/3/2025 14:35  Info  Downloading update
+6/3/2025 14:36  Info  Definition update complete
+6/3/2025 14:35  Info  Scan type = full
+6/3/2025 14:36  Info  Scan start
+6/3/2025 14:37  Info  Scanning system files
+6/3/2025 14:37  Warn  File found svch0st.exe match definition v10.2.3.4440
+6/3/2025 14:37  Info  File quarantined svch0st.exe
+6/3/2025 14:38  Info  Scanning temporary files
+6/3/2025 14:39  Info  Scanning services
+6/3/2025 14:40  Info  Scanning boot sector
+6/3/2025 14:41  Info  Scan complete
+6/3/2025 14:42  Info  Files removed: 0
+6/3/2025 14:43  Info  Files quarantined: 1
+6/3/2025 14:44  Info  Boot sector: clean
+6/3/2025 14:45  Info  Next scheduled scan: 6/4/2025 14:30` },
+                    s5: { title: 'Log: 192.168.30.35', text: `6/2/2025 14:30  Info  Scheduled scan initiated
+6/2/2025 14:31  Info  Checking for update
+6/2/2025 14:32  Info  No update available
+6/2/2025 14:33  Info  Checking for definition update
+6/2/2025 14:34  Info  No definition update available
+6/2/2025 14:35  Info  Scan type = full
+6/2/2025 14:36  Info  Scan start
+6/2/2025 14:37  Info  Scanning system files
+6/2/2025 14:38  Info  Scanning temporary files
+6/2/2025 14:39  Info  Scanning services
+6/2/2025 14:40  Info  Scanning boot sector
+6/2/2025 14:41  Info  Scan complete
+6/2/2025 14:42  Info  Files removed: 0
+6/2/2025 14:43  Info  Files quarantined: 0
+6/2/2025 14:44  Info  Boot sector: clean
+6/2/2025 14:45  Info  Next scheduled scan: 6/3/2025 14:30
+6/3/2025 14:30  Info  Scheduled scan initiated
+6/3/2025 14:31  Info  Checking for update
+6/3/2025 14:32  Info  No update available
+6/3/2025 14:33  Info  Checking for definition update
+6/3/2025 14:34  Error Unable to reach update server
+6/3/2025 14:35  Info  Scan type = full
+6/3/2025 14:36  Info  Scan start
+6/3/2025 14:37  Info  Scanning system files
+6/3/2025 14:37  Warn  File svch0st.exe match heuristic pattern 0c09488c08d0f3k
+6/3/2025 14:37  Error Unable to quarantine file svch0st.exe
+6/3/2025 14:38  Info  Scanning temporary files
+6/3/2025 14:39  Info  Scanning services
+6/3/2025 14:40  Info  Scanning boot sector
+6/3/2025 14:41  Info  Scan complete
+6/3/2025 14:42  Info  Files removed: 0
+6/3/2025 14:43  Info  Files quarantined: 0
+6/3/2025 14:43  Warn  File quarantine file
+6/3/2025 14:44  Info  Boot sector: clean
+6/3/2025 14:45  Info  Next scheduled scan: 6/4/2025 14:30` },
+                    fw: { title: 'Firewall Log', text: `Timestamp           Src.           Dest.          D/P   App.  Action Bytes(C/S)
+6/2/2025 16:01:44  10.20.2.25     57.203.54.183  443   ssl   Permit 6953/99427
+6/2/2025 16:01:58  192.168.30.25  57.203.54.221  443   ssl   Permit 9301/199386
+6/2/2025 16:17:06  192.168.30.15  10.20.2.15     135   rpc   Permit 175/1504
+6/2/2025 16:27:36  192.168.30.35  10.20.2.15     445   smbv1 Permit 345/34757
+6/2/2025 16:28:06  10.20.2.15     192.168.30.35  135   rpc   Permit 754/4771
+6/2/2025 16:28:16  10.20.2.25     192.168.30.15  135   rpc   Permit 643/2355
+6/2/2025 16:35:30  192.168.30.25  10.20.2.15     135   smbv2 Permit 649/5644
+6/2/2025 23:58:36  10.20.2.15     192.168.30.35        ICMP  Permit 128/128
+6/2/2025 23:58:36  10.20.2.15     192.168.30.15        ICMP  Permit 128/128
+6/2/2025 23:58:36  10.20.2.15     192.168.30.25        ICMP  Permit 128/128
+6/2/2025 23:58:45  10.20.2.25     192.168.30.35  445   smbv2 Permit 1874/23874
+6/3/2025 2:31:45   192.168.30.15  57.203.55.29   8080  http  Permit 7203/75997
+6/3/2025 2:31:51   10.20.2.25     57.203.56.201  443   ssl   Permit 9953/199730
+6/3/2025 2:31:02   192.168.30.25  57.203.55.234  443   ssl   Permit 4937/94937
+6/3/2025 2:32:02   192.168.30.35  57.203.55.29   8080  http  Permit 4937/84937
+6/3/2025 2:38:12   10.20.2.25     57.203.55.19   8080  ssl   Permit 1284/9102854
+6/3/2025 2:38:11   192.168.30.25  57.203.53.89   443   ssl   Permit  9341/9938
+6/3/2025 13:38:36  192.168.30.15  10.20.2.25     445   smbv3 Permit 1874/23874
+6/3/2025 13:38:43  192.168.30.15  10.20.2.25     135   rpc   Permit 673/41358
+6/3/2025 13:39:00  10.20.2.15     192.168.30.35  135   rpc   Permit 545/9063
+6/3/2025 13:39:14  10.20.2.25     192.168.30.15  445   smbv3 Permit 482/3505
+6/3/2025 13:52:57  192.168.30.25  10.20.2.15     135   rpc   Permit 876/8068
+6/3/2025 14:00:04  10.20.2.15     57.203.56.231  443   ssl   Permit 9901/199730
+6/3/2025 14:30:04  192.168.30.25  57.203.56.143  443   ssl   Permit 10092/209938` }
+                };
+
+                // Track initial display visit
+                pbqState[4].visited['s1'] = true;
+
+                let html = `
+                    <div class="pbq-container">
+                        <p style="font-size:13px; color:#475569; margin-bottom:12px; font-weight:bold; text-align:center;">
+                            Click any Workstation host or the Firewall in the diagram below to review its full system logs:
+                        </p>
+                        
+                        <!-- High-Detail Realistic Network Architecture SVG -->
+                        <div style="background:#0f172a; border:2px solid #334155; border-radius:8px; padding:15px; text-align:center; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
+                            <svg viewBox="0 0 800 300" width="100%" height="260" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="fwGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#ef4444;stop-opacity:1" />
+                                        <stop offset="100%" style="stop-color:#991b1b;stop-opacity:1" />
+                                    </linearGradient>
+                                    <linearGradient id="hostGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#38bdf8;stop-opacity:1" />
+                                        <stop offset="100%" style="stop-color:#0284c7;stop-opacity:1" />
+                                    </linearGradient>
+                                    <linearGradient id="switchGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                        <stop offset="0%" style="stop-color:#475569;stop-opacity:1" />
+                                        <stop offset="100%" style="stop-color:#1e293b;stop-opacity:1" />
+                                    </linearGradient>
+                                </defs>
+
+                                <!-- Subnet 1 Container -->
+                                <rect x="30" y="20" width="340" height="110" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="6,4" rx="6"/>
+                                <text x="45" y="40" font-size="11" font-weight="bold" fill="#38bdf8">SUBNET 1: 10.20.2.0/24</text>
+                                
+                                <!-- Workstation 10.20.2.15 -->
+                                <g class="svg-clickable" onclick="viewHostLog('s1')">
+                                    <rect x="50" y="55" width="130" height="60" fill="url(#hostGrad)" rx="6"/>
+                                    <!-- Monitor Screen -->
+                                    <rect x="60" y="62" width="110" height="32" fill="#0f172a" rx="2"/>
+                                    <text x="115" y="82" text-anchor="middle" font-size="11" font-weight="bold" fill="#38bdf8">10.20.2.15</text>
+                                    <!-- Stand Base -->
+                                    <rect x="105" y="94" width="20" height="6" fill="#64748b"/>
+                                    <rect x="95" y="100" width="40" height="4" fill="#64748b" rx="1"/>
+                                </g>
+                                
+                                <!-- Workstation 10.20.2.25 -->
+                                <g class="svg-clickable" onclick="viewHostLog('s2')">
+                                    <rect x="220" y="55" width="130" height="60" fill="url(#hostGrad)" rx="6"/>
+                                    <!-- Monitor Screen -->
+                                    <rect x="230" y="62" width="110" height="32" fill="#0f172a" rx="2"/>
+                                    <text x="285" y="82" text-anchor="middle" font-size="11" font-weight="bold" fill="#38bdf8">10.20.2.25</text>
+                                    <!-- Stand Base -->
+                                    <rect x="275" y="94" width="20" height="6" fill="#64748b"/>
+                                    <rect x="265" y="100" width="40" height="4" fill="#64748b" rx="1"/>
+                                </g>
+
+                                <!-- Central Firewall Appliance -->
+                                <line x1="200" y1="130" x2="200" y2="150" stroke="#f59e0b" stroke-width="2.5"/>
+                                <g class="svg-clickable" onclick="viewHostLog('fw')">
+                                    <rect x="110" y="150" width="180" height="45" fill="url(#fwGrad)" rx="5" stroke="#fca5a5" stroke-width="1.5"/>
+                                    <!-- Brick Pattern Lines -->
+                                    <line x1="110" y1="165" x2="290" y2="165" stroke="#f87171" stroke-width="1"/>
+                                    <line x1="110" y1="180" x2="290" y2="180" stroke="#f87171" stroke-width="1"/>
+                                    <line x1="160" y1="150" x2="160" y2="165" stroke="#f87171" stroke-width="1"/>
+                                    <line x1="220" y1="150" x2="220" y2="165" stroke="#f87171" stroke-width="1"/>
+                                    <line x1="190" y1="165" x2="190" y2="180" stroke="#f87171" stroke-width="1"/>
+                                    <line x1="250" y1="165" x2="250" y2="180" stroke="#f87171" stroke-width="1"/>
+                                    <text x="200" y="177" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff" letter-spacing="1">FIREWALL GATEWAY</text>
+                                </g>
+                                <line x1="200" y1="195" x2="200" y2="215" stroke="#f59e0b" stroke-width="2.5"/>
+
+                                <!-- Subnet 2 Container -->
+                                <rect x="30" y="215" width="740" height="70" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="6,4" rx="6"/>
+                                <text x="45" y="232" font-size="11" font-weight="bold" fill="#38bdf8">SUBNET 2: 192.168.30.0/24</text>
+
+                                <!-- Workstation 192.168.30.15 -->
+                                <g class="svg-clickable" onclick="viewHostLog('s3')">
+                                    <rect x="180" y="238" width="160" height="38" fill="url(#hostGrad)" rx="5"/>
+                                    <rect x="188" y="243" width="144" height="28" fill="#0f172a" rx="2"/>
+                                    <text x="260" y="261" text-anchor="middle" font-size="11" font-weight="bold" fill="#38bdf8">192.168.30.15</text>
+                                </g>
+
+                                <!-- Workstation 192.168.30.25 -->
+                                <g class="svg-clickable" onclick="viewHostLog('s4')">
+                                    <rect x="370" y="238" width="160" height="38" fill="url(#hostGrad)" rx="5"/>
+                                    <rect x="378" y="243" width="144" height="28" fill="#0f172a" rx="2"/>
+                                    <text x="450" y="261" text-anchor="middle" font-size="11" font-weight="bold" fill="#38bdf8">192.168.30.25</text>
+                                </g>
+
+                                <!-- Workstation 192.168.30.35 -->
+                                <g class="svg-clickable" onclick="viewHostLog('s5')">
+                                    <rect x="560" y="238" width="160" height="38" fill="url(#hostGrad)" rx="5"/>
+                                    <rect x="568" y="243" width="144" height="28" fill="#0f172a" rx="2"/>
+                                    <text x="640" y="261" text-anchor="middle" font-size="11" font-weight="bold" fill="#38bdf8">192.168.30.35</text>
+                                </g>
+                            </svg>
+                        </div>
+
+                        <!-- Active Log Viewer & Diagnosis Section -->
+                        <div id="pbq4-log-display" style="margin-top:15px; background:#fff; padding:15px; border-radius:6px; border:1px solid #cbd5e1;">
+                            <strong id="pbq4-active-title" style="font-size:14px; color:#1e293b;">${logs.s1.title}</strong>
+                            <div class="pbq-log-box" id="pbq4-log-text">${logs.s1.text}</div>
+                        </div>
+
+                        <div style="margin-top:15px; background:#fff; padding:15px; border-radius:6px; border:1px solid #cbd5e1;">
+                            <strong style="font-size:14px; color:#1e293b; display:block; margin-bottom:10px;">Diagnose Security Status for All Workstations:</strong>
+                            ${['s1', 's2', 's3', 's4', 's5'].map((sid, i) => {
+                                let ipMap = ['10.20.2.15', '10.20.2.25', '192.168.30.15', '192.168.30.25', '192.168.30.35'];
+                                let curVal = pbqState[4].status[sid];
+                                return `
+                                    <div class="pbq-radio-group" style="margin-bottom:8px;">
+                                        <span style="min-width:140px; font-weight:bold;">${ipMap[i]}:</span>
+                                        <label><input type="radio" name="st_${sid}" value="origin" ${curVal === 'origin' ? 'checked' : ''} onchange="updatePBQ4('${sid}', 'origin')"> Origin</label>
+                                        <label><input type="radio" name="st_${sid}" value="infected" ${curVal === 'infected' ? 'checked' : ''} onchange="updatePBQ4('${sid}', 'infected')"> Infected</label>
+                                        <label><input type="radio" name="st_${sid}" value="clean" ${curVal === 'clean' ? 'checked' : ''} onchange="updatePBQ4('${sid}', 'clean')"> Clean</label>
+                                    </div>`;
+                            }).join('')}
+                        </div>
+                    </div>`;
+                container.innerHTML = html;
+            }
+        }
+
+        // PBQ 1 & 2 Helpers
+        function clickPBQ1Cmd(cmdId) {
+            for (let s = 1; s <= 6; s++) {
+                if (!pbqState[1].slots[s]) {
+                    pbqState[1].slots[s] = cmdId;
+                    break;
+                }
+            }
+            userResponses[0] = pbqState[1];
+            renderPBQInterface(1);
+        }
+
+        function clearPBQ1Slot(slotNum) {
+            pbqState[1].slots[slotNum] = null;
+            userResponses[0] = pbqState[1];
+            renderPBQInterface(1);
+        }
+
+        function updatePBQ2(scenIdx, key, val) {
+            pbqState[2].choices[scenIdx][key] = val;
+            userResponses[1] = pbqState[2];
+        }
+
+        // ==================== PBQ 3 MODAL DIALOG ENGINE ====================
+        function openVPNModalDialog(vpnKey, phaseNum) {
+            activeModalTarget.vpnKey = vpnKey;
+            activeModalTarget.phase = phaseNum;
+
+            const modal = document.getElementById('vpnModal');
+            const title = document.getElementById('vpn-modal-title');
+            const body = document.getElementById('vpn-modal-form-content');
+            const footer = document.getElementById('vpn-modal-footer');
+
+            let vData = vpnMasterData[vpnKey];
+            let pKey = `phase${phaseNum}`;
+            let configSchema = vData[pKey];
+            let savedUserPData = pbqState[3][vpnKey][pKey] || {};
+
+            title.innerText = `${vData.name} — Phase ${phaseNum} Configuration`;
+            body.innerHTML = "";
+
+            Object.entries(configSchema).forEach(([field, [correctVal, optionsArr]]) => {
+                let row = document.createElement('div');
+                row.className = "modal-row";
+
+                let lbl = document.createElement('label');
+                lbl.innerText = field;
+                row.appendChild(lbl);
+
+                if (optionsArr) {
+                    let sel = document.createElement('select');
+                    sel.id = `modal_sel_${field.replace(/\s+/g, '_')}`;
+
+                    let placeholder = document.createElement('option');
+                    placeholder.value = "";
+                    placeholder.innerText = "Select Parameter...";
+                    sel.appendChild(placeholder);
+
+                    let shuffledList = pbq3ShuffledOptions[vpnKey][pKey][field] || optionsArr;
+                    shuffledList.forEach(opt => {
+                        let optEl = document.createElement('option');
+                        optEl.value = opt;
+                        optEl.innerText = opt;
+                        if (savedUserPData[field] === opt) optEl.selected = true;
+                        sel.appendChild(optEl);
+                    });
+                    row.appendChild(sel);
+                } else {
+                    let span = document.createElement('span');
+                    span.innerText = correctVal;
+                    span.style.background = "#f1f5f9";
+                    span.style.color = "#64748b";
+                    row.appendChild(span);
+                }
+                body.appendChild(row);
+            });
+
+            footer.innerHTML = "";
+            let saveBtn = document.createElement('button');
+            saveBtn.className = "nav-btn";
+            saveBtn.innerText = "Save Phase Data";
+            saveBtn.onclick = () => saveVPNModalData(vpnKey, phaseNum);
+            footer.appendChild(saveBtn);
+
+            let navGroup = document.createElement('div');
+            if (phaseNum === 1) {
+                let nextBtn = document.createElement('button');
+                nextBtn.className = "nav-btn";
+                nextBtn.innerText = "Next (Phase 2) ➔";
+                nextBtn.onclick = () => {
+                    saveVPNModalData(vpnKey, 1);
+                    openVPNModalDialog(vpnKey, 2);
+                };
+                navGroup.appendChild(nextBtn);
+            } else {
+                let backBtn = document.createElement('button');
+                backBtn.className = "nav-btn";
+                backBtn.innerText = "⬅ Back (Phase 1)";
+                backBtn.style.marginRight = "8px";
+                backBtn.onclick = () => {
+                    saveVPNModalData(vpnKey, 2);
+                    openVPNModalDialog(vpnKey, 1);
+                };
+                navGroup.appendChild(backBtn);
+
+                let finishBtn = document.createElement('button');
+                finishBtn.className = "nav-btn submit-btn";
+                finishBtn.innerText = "Finish";
+                finishBtn.onclick = () => {
+                    saveVPNModalData(vpnKey, 2);
+                    closeVPNModal();
+                };
+                navGroup.appendChild(finishBtn);
+            }
+            footer.appendChild(navGroup);
+
+            modal.classList.remove('hidden');
+        }
+
+        function saveVPNModalData(vpnKey, phaseNum) {
+            let pKey = `phase${phaseNum}`;
+            let configSchema = vpnMasterData[vpnKey][pKey];
+            pbqState[3][vpnKey][pKey] = pbqState[3][vpnKey][pKey] || {};
+
+            Object.entries(configSchema).forEach(([field, [correctVal, optionsArr]]) => {
+                if (optionsArr) {
+                    let sel = document.getElementById(`modal_sel_${field.replace(/\s+/g, '_')}`);
+                    if (sel) pbqState[3][vpnKey][pKey][field] = sel.value;
+                } else {
+                    pbqState[3][vpnKey][pKey][field] = correctVal;
+                }
+            });
+            userResponses[2] = pbqState[3];
+            renderPBQInterface(3);
+        }
+
+        function closeVPNModal() {
+            document.getElementById('vpnModal').classList.add('hidden');
+        }
+
+        // PBQ 4 Helper Functions
+        function viewHostLog(key) {
+            // Track device inspection
+            pbqState[4].visited[key] = true;
+
+            const logsMap = {
+                s1: { title: 'Log: 10.20.2.15', text: `6/2/2025 14:30  Info  Scheduled scan initiated
+6/2/2025 14:31  Info  Checking for update
+6/2/2025 14:32  Info  No update available
+6/2/2025 14:33  Info  Checking for definition update
+6/2/2025 14:34  Info  No definition update available
+6/2/2025 14:35  Info  Scan type = full
+6/2/2025 14:36  Info  Scan start
+6/2/2025 14:37  Info  Scanning system files
+6/2/2025 14:38  Info  Scanning temporary files
+6/2/2025 14:39  Info  Scanning services
+6/2/2025 14:40  Info  Scanning boot sector
+6/2/2025 14:41  Info  Scan complete
+6/2/2025 14:42  Info  Files removed: 0
+6/2/2025 14:43  Info  Files quarantined: 0
+6/2/2025 14:44  Info  Boot sector: clean
+6/2/2025 14:45  Info  Next scheduled scan: 6/3/2025 14:30
+6/3/2025 14:30  Info  Scheduled scan initiated
+6/3/2025 14:31  Info  Checking for update
+6/3/2025 14:32  Info  No update available
+6/3/2025 14:33  Info  Checking for definition update
+6/3/2025 14:34  Info  Update available v10.2.3.4440
+6/3/2025 14:35  Info  Downloading update
+6/3/2025 14:36  Info  Definition update complete
+6/3/2025 14:35  Info  Scan type = full
+6/3/2025 14:36  Info  Scan start
+6/3/2025 14:37  Info  Scanning system files
+6/3/2025 14:37  Warn  File found svch0st.exe match definition v10.2.3.4440
+6/3/2025 14:37  Warn  File quarantined svch0st.exe
+6/3/2025 14:38  Info  Scanning temporary files
+6/3/2025 14:39  Info  Scanning services
+6/3/2025 14:40  Info  Scanning boot sector
+6/3/2025 14:41  Info  Scan complete
+6/3/2025 14:42  Info  Files removed: 0
+6/3/2025 14:43  Info  Files quarantined: 1
+6/3/2025 14:44  Info  Boot sector: clean
+6/3/2025 14:45  Info  Next scheduled scan: 6/4/2025 14:30` },
+                s2: { title: 'Log: 10.20.2.25', text: `6/2/2025 14:30  Info  Scheduled scan initiated
+6/2/2025 14:31  Info  Checking for update
+6/2/2025 14:32  Info  No update available
+6/2/2025 14:33  Info  Checking for definition update
+6/2/2025 14:34  Info  No definition update available
+6/2/2025 14:35  Info  Scan type = full
+6/2/2025 14:36  Info  Scan start
+6/2/2025 14:37  Info  Scanning system files
+6/2/2025 14:38  Info  Scanning temporary files
+6/2/2025 14:39  Info  Scanning services
+6/2/2025 14:40  Info  Scanning boot sector
+6/2/2025 14:41  Info  Scan complete
+6/2/2025 14:42  Info  Files removed: 0
+6/2/2025 14:43  Info  Files quarantined: 0
+6/2/2025 14:44  Info  Boot sector: clean
+6/2/2025 14:45  Info  Next scheduled scan: 6/3/2025 14:30
+6/3/2025 14:30  Info  Scheduled scan initiated
+6/3/2025 14:31  Info  Checking for update
+6/3/2025 14:32  Info  No update available
+6/3/2025 14:33  Info  Checking for definition update
+6/3/2025 14:34  Error Unable to reach update server
+6/3/2025 14:35  Info  Scan type = full
+6/3/2025 14:36  Info  Scan start
+6/3/2025 14:37  Info  Scanning system files
+6/3/2025 14:37  Warn  File svch0st.exe match heuristic pattern 0c09488c08d0f3k
+6/3/2025 14:37  Error Unable to quarantine file svch0st.exe
+6/3/2025 14:38  Info  Scanning temporary files
+6/3/2025 14:39  Info  Scanning services
+6/3/2025 14:40  Info  Scanning boot sector
+6/3/2025 14:41  Info  Scan complete
+6/3/2025 14:42  Info  Files removed: 0
+6/3/2025 14:43  Info  Files quarantined: 0
+6/3/2025 14:43  Warn  File quarantine file
+6/3/2025 14:44  Info  Boot sector: clean
+6/3/2025 14:45  Info  Next scheduled scan: 6/4/2025 14:30` },
+                s3: { title: 'Log: 192.168.30.15', text: `6/2/2025 14:30  Info  Scheduled scan initiated
+6/2/2025 14:31  Info  Checking for update
+6/2/2025 14:32  Info  No update available
+6/2/2025 14:33  Info  Checking for definition update
+6/2/2025 14:34  Info  No definition update available
+6/2/2025 14:35  Info  Scan type = full
+6/2/2025 14:36  Info  Scan start
+6/2/2025 14:37  Info  Scanning system files
+6/2/2025 14:38  Info  Scanning temporary files
+6/2/2025 14:39  Info  Scanning services
+6/2/2025 14:40  Info  Scanning boot sector
+6/2/2025 14:41  Info  Scan complete
+6/2/2025 14:42  Info  Files removed: 0
+6/2/2025 14:43  Info  Files quarantined: 0
+6/2/2025 14:44  Info  Boot sector: clean
+6/2/2025 14:45  Info  Next scheduled scan: 6/3/2025 14:30
+6/3/2025 2:31   Warn  Scheduled scan disabled by process svch0st.exe
+6/3/2025 2:32   Warn  Scheduled update disabled by process svch0st.exe` },
+                s4: { title: 'Log: 192.168.30.25', text: `6/2/2025 14:30  Info  Scheduled scan initiated
+6/2/2025 14:31  Info  Checking for update
+6/2/2025 14:32  Info  No update available
+6/2/2025 14:33  Info  Checking for definition update
+6/2/2025 14:34  Info  No definition update available
+6/2/2025 14:35  Info  Scan type = full
+6/2/2025 14:36  Info  Scan start
+6/2/2025 14:37  Info  Scanning system files
+6/2/2025 14:38  Info  Scanning temporary files
+6/2/2025 14:39  Info  Scanning services
+6/2/2025 14:40  Info  Scanning boot sector
+6/2/2025 14:41  Info  Scan complete
+6/2/2025 14:42  Info  Files removed: 0
+6/2/2025 14:43  Info  Files quarantined: 0
+6/2/2025 14:44  Info  Boot sector: clean
+6/2/2025 14:45  Info  Next scheduled scan: 6/3/2025 14:30
+6/3/2025 14:30  Info  Scheduled scan initiated
+6/3/2025 14:31  Info  Checking for update
+6/3/2025 14:32  Info  No update available
+6/3/2025 14:33  Info  Checking for definition update
+6/3/2025 14:34  Info  Update available v10.2.3.4440
+6/3/2025 14:35  Info  Downloading update
+6/3/2025 14:36  Info  Definition update complete
+6/3/2025 14:35  Info  Scan type = full
+6/3/2025 14:36  Info  Scan start
+6/3/2025 14:37  Info  Scanning system files
+6/3/2025 14:37  Warn  File found svch0st.exe match definition v10.2.3.4440
+6/3/2025 14:37  Info  File quarantined svch0st.exe
+6/3/2025 14:38  Info  Scanning temporary files
+6/3/2025 14:39  Info  Scanning services
+6/3/2025 14:40  Info  Scanning boot sector
+6/3/2025 14:41  Info  Scan complete
+6/3/2025 14:42  Info  Files removed: 0
+6/3/2025 14:43  Info  Files quarantined: 1
+6/3/2025 14:44  Info  Boot sector: clean
+6/3/2025 14:45  Info  Next scheduled scan: 6/4/2025 14:30` },
+                s5: { title: 'Log: 192.168.30.35', text: `6/2/2025 14:30  Info  Scheduled scan initiated
+6/2/2025 14:31  Info  Checking for update
+6/2/2025 14:32  Info  No update available
+6/2/2025 14:33  Info  Checking for definition update
+6/2/2025 14:34  Info  No definition update available
+6/2/2025 14:35  Info  Scan type = full
+6/2/2025 14:36  Info  Scan start
+6/2/2025 14:37  Info  Scanning system files
+6/2/2025 14:38  Info  Scanning temporary files
+6/2/2025 14:39  Info  Scanning services
+6/2/2025 14:40  Info  Scanning boot sector
+6/2/2025 14:41  Info  Scan complete
+6/2/2025 14:42  Info  Files removed: 0
+6/2/2025 14:43  Info  Files quarantined: 0
+6/2/2025 14:44  Info  Boot sector: clean
+6/2/2025 14:45  Info  Next scheduled scan: 6/3/2025 14:30
+6/3/2025 14:30  Info  Scheduled scan initiated
+6/3/2025 14:31  Info  Checking for update
+6/3/2025 14:32  Info  No update available
+6/3/2025 14:33  Info  Checking for definition update
+6/3/2025 14:34  Error Unable to reach update server
+6/3/2025 14:35  Info  Scan type = full
+6/3/2025 14:36  Info  Scan start
+6/3/2025 14:37  Info  Scanning system files
+6/3/2025 14:37  Warn  File svch0st.exe match heuristic pattern 0c09488c08d0f3k
+6/3/2025 14:37  Error Unable to quarantine file svch0st.exe
+6/3/2025 14:38  Info  Scanning temporary files
+6/3/2025 14:39  Info  Scanning services
+6/3/2025 14:40  Info  Scanning boot sector
+6/3/2025 14:41  Info  Scan complete
+6/3/2025 14:42  Info  Files removed: 0
+6/3/2025 14:43  Info  Files quarantined: 0
+6/3/2025 14:43  Warn  File quarantine file
+6/3/2025 14:44  Info  Boot sector: clean
+6/3/2025 14:45  Info  Next scheduled scan: 6/4/2025 14:30` },
+                fw: { title: 'Firewall Log', text: `Timestamp           Src.           Dest.          D/P   App.  Action Bytes(C/S)
+6/2/2025 16:01:44  10.20.2.25     57.203.54.183  443   ssl   Permit 6953/99427
+6/2/2025 16:01:58  192.168.30.25  57.203.54.221  443   ssl   Permit 9301/199386
+6/2/2025 16:17:06  192.168.30.15  10.20.2.15     135   rpc   Permit 175/1504
+6/2/2025 16:27:36  192.168.30.35  10.20.2.15     445   smbv1 Permit 345/34757
+6/2/2025 16:28:06  10.20.2.15     192.168.30.35  135   rpc   Permit 754/4771
+6/2/2025 16:28:16  10.20.2.25     192.168.30.15  135   rpc   Permit 643/2355
+6/2/2025 16:35:30  192.168.30.25  10.20.2.15     135   smbv2 Permit 649/5644
+6/2/2025 23:58:36  10.20.2.15     192.168.30.35        ICMP  Permit 128/128
+6/2/2025 23:58:36  10.20.2.15     192.168.30.15        ICMP  Permit 128/128
+6/2/2025 23:58:36  10.20.2.15     192.168.30.25        ICMP  Permit 128/128
+6/2/2025 23:58:45  10.20.2.25     192.168.30.35  445   smbv2 Permit 1874/23874
+6/3/2025 2:31:45   192.168.30.15  57.203.55.29   8080  http  Permit 7203/75997
+6/3/2025 2:31:51   10.20.2.25     57.203.56.201  443   ssl   Permit 9953/199730
+6/3/2025 2:31:02   192.168.30.25  57.203.55.234  443   ssl   Permit 4937/94937
+6/3/2025 2:32:02   192.168.30.35  57.203.55.29   8080  http  Permit 4937/84937
+6/3/2025 2:38:12   10.20.2.25     57.203.55.19   8080  ssl   Permit 1284/9102854
+6/3/2025 2:38:11   192.168.30.25  57.203.53.89   443   ssl   Permit  9341/9938
+6/3/2025 13:38:36  192.168.30.15  10.20.2.25     445   smbv3 Permit 1874/23874
+6/3/2025 13:38:43  192.168.30.15  10.20.2.25     135   rpc   Permit 673/41358
+6/3/2025 13:39:00  10.20.2.15     192.168.30.35  135   rpc   Permit 545/9063
+6/3/2025 13:39:14  10.20.2.25     192.168.30.15  445   smbv3 Permit 482/3505
+6/3/2025 13:52:57  192.168.30.25  10.20.2.15     135   rpc   Permit 876/8068
+6/3/2025 14:00:04  10.20.2.15     57.203.56.231  443   ssl   Permit 9901/199730
+6/3/2025 14:30:04  192.168.30.25  57.203.56.143  443   ssl   Permit 10092/209938` }
+            };
+
+            if (document.getElementById('pbq4-active-title')) {
+                document.getElementById('pbq4-active-title').innerText = logsMap[key].title;
+                document.getElementById('pbq4-log-text').innerText = logsMap[key].text;
+            }
+        }
+
+        function updatePBQ4(hostId, statusVal) {
+            pbqState[4].status[hostId] = statusVal;
+            userResponses[3] = pbqState[4];
+        }
+
+        function navigateItem(direction) {
+            let nextStep = cursorIdx + direction;
+            if (nextStep >= 0 && nextStep < activeQuestions.length) {
+                cursorIdx = nextStep;
+                renderActiveItem();
+            } else if (nextStep === activeQuestions.length) {
+                openReviewPanel();
+            }
+        }
+
+        function toggleItemFlag() {
+            reviewFlags[cursorIdx] = !reviewFlags[cursorIdx];
+            const fBtn = document.getElementById('flag-toggle');
+            if (reviewFlags[cursorIdx]) {
+                fBtn.classList.add('flagged');
+            } else {
+                fBtn.classList.remove('flagged');
+            }
+        }
+
+        function openReviewPanel() {
+            document.getElementById('exam-engine').classList.add('hidden');
+            document.getElementById('review-panel-screen').classList.remove('hidden');
+
+            const board = document.getElementById('review-matrix-container');
+            board.innerHTML = `<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 15px;"></div>`;
+            const matrixGrid = board.firstChild;
+
+            activeQuestions.forEach((q, idx) => {
+                const box = document.createElement('div');
+                box.style.padding = "12px";
+                box.style.border = "1px solid var(--border-color)";
+                box.style.borderRadius = "4px";
+                box.style.cursor = "pointer";
+                box.style.background = reviewFlags[idx] ? "#fff3cd" : "#ffffff";
+                
+                let isFilled = userResponses[idx] !== undefined;
+                let filledTxt = isFilled ? "Answered" : "Unanswered";
+                box.innerHTML = `<strong>Item ${idx + 1} ${q.isPBQ ? '(PBQ)' : ''}</strong> <span style="font-size:12px; color:#555;">(${filledTxt})</span> ${reviewFlags[idx] ? "🏳" : ""}`;
+                
+                box.onclick = () => {
+                    document.getElementById('review-panel-screen').classList.add('hidden');
+                    document.getElementById('exam-engine').classList.remove('hidden');
+                    cursorIdx = idx;
+                    renderActiveItem();
+                };
+                matrixGrid.appendChild(box);
+            });
+        }
+
+        function exitReviewPanel() {
+            document.getElementById('review-panel-screen').classList.add('hidden');
+            document.getElementById('exam-engine').classList.remove('hidden');
+            renderActiveItem();
+        }
+
+        // ==================== SCORING & FINAL SUBMISSION ====================
+        function processFinalSubmission() {
+            clearInterval(timerClock);
+            document.getElementById('exam-header').classList.add('hidden');
+            document.getElementById('review-panel-screen').classList.add('hidden');
+            document.getElementById('results-screen').classList.remove('hidden');
+
+            let totalRawEarned = 0;
+            let totalRawPossible = 110; // 4 PBQs @ 10 pts + 70 MCQs @ 1 pt = 110 pts total
+
+            let metrics = {
+                1: { c: 0, t: 0, lbl: "1.0 General Security Concepts" },
+                2: { c: 0, t: 0, lbl: "2.0 Threats, Vulnerabilities, and Mitigations" },
+                3: { c: 0, t: 0, lbl: "3.0 Security Architecture" },
+                4: { c: 0, t: 0, lbl: "4.0 Security Operations" },
+                5: { c: 0, t: 0, lbl: "5.0 Security Program Management and Oversight" }
+            };
+
+            // Evaluate PBQ 1 (SSH Passwordless Setup)
+            let pbq1Score = 0;
+            let p1Slots = pbqState[1].slots;
+            let p1Notes = [];
+
+            // Correct slots logic (Minimum set of 4 commands in exact order)
+            if (p1Slots[1] === 'c1') pbq1Score += 2.5; else p1Notes.push("Step 1 should be: ssh-keygen -t ed25519 ...");
+            if (p1Slots[2] === 'c2') pbq1Score += 2.5; else p1Notes.push("Step 2 should be: ssh-copy-id -i ...");
+            if (p1Slots[3] === 'c3') pbq1Score += 2.5; else p1Notes.push("Step 3 should be: ssh -i ...");
+            if (p1Slots[4] === 'c4') pbq1Score += 2.5; else p1Notes.push("Step 4 should be: ssh -vvv -i ...");
+
+            // Penalize extra commands in Step 5 or 6 (minimum set requirement)
+            if (p1Slots[5] !== null) {
+                pbq1Score = Math.max(0, pbq1Score - 1.5);
+                p1Notes.push("Step 5 should be empty — only the minimum set of 4 commands is required.");
+            }
+            if (p1Slots[6] !== null) {
+                pbq1Score = Math.max(0, pbq1Score - 1.5);
+                p1Notes.push("Step 6 should be empty.");
+            }
+
+            activeQuestions[0].earned = pbq1Score;
+            activeQuestions[0].notes = p1Notes;
+            totalRawEarned += pbq1Score;
+            metrics[4].c += pbq1Score; metrics[4].t += 10;
+
+            // Evaluate PBQ 2 (Malware Dropdowns)
+            let pbq2Score = 0;
+            let p2Answers = [
+                { target: "Keyboard Driver", attack: "Keylogger", remed: "Anti-keylogger" },
+                { target: "File System", attack: "Ransomware", remed: "Offline backups" },
+                { target: "Browser", attack: "Adware", remed: "Anti-adware tool" },
+                { target: "OS", attack: "Rootkit", remed: "Reimage OS" }
+            ];
+            let p2Notes = [];
+            pbqState[2].choices.forEach((c, idx) => {
+                let key = p2Answers[idx];
+                let scenCorrect = true;
+                if (c.target === key.target) pbq2Score += 0.83; else scenCorrect = false;
+                if (c.attack === key.attack) pbq2Score += 0.83; else scenCorrect = false;
+                if (c.remed === key.remed) pbq2Score += 0.84; else scenCorrect = false;
+
+                if (!scenCorrect) {
+                    p2Notes.push(`Scenario ${idx + 1}: Expected Target [${key.target}], Attack [${key.attack}], Remediation [${key.remed}].`);
+                }
+            });
+            pbq2Score = Math.min(10, Math.round(pbq2Score));
+            activeQuestions[1].earned = pbq2Score;
+            activeQuestions[1].notes = p2Notes;
+            totalRawEarned += pbq2Score;
+            metrics[2].c += pbq2Score; metrics[2].t += 10;
+
+            // Evaluate PBQ 3 (VPN Configuration)
+            let pbq3Score = 0;
+            let p3Notes = [];
+            let v1User = pbqState[3].vpn1;
+            let v2User = pbqState[3].vpn2;
+
+            // VPN1 Evaluations
+            let v1P1 = v1User.phase1 || {};
+            let v1P2 = v1User.phase2 || {};
+            if (v1P1["Peer IP"] === "5.5.5.20/24") pbq3Score += 1; else p3Notes.push("VPN1 Phase 1 Peer IP should be 5.5.5.20/24.");
+            if (v1P1["Auth Method"] === "PSK") pbq3Score += 1; else p3Notes.push("VPN1 Phase 1 Auth Method should be PSK.");
+            if (v1P1["Encryption Algorithm"] === "AES 256") pbq3Score += 1; else p3Notes.push("VPN1 Phase 1 Cipher should be AES 256.");
+            if (v1P1["Hash Algorithm"] === "SHA 256") pbq3Score += 1; else p3Notes.push("VPN1 Phase 1 Hash should be SHA 256.");
+            if (v1P2["Protocol"] === "ESP") pbq3Score += 0.5; else p3Notes.push("VPN1 Phase 2 Protocol should be ESP.");
+            if (v1P2["Local Net/Mask"] === "192.168.1.0/24") pbq3Score += 0.5; else p3Notes.push("VPN1 Local Net should be 192.168.1.0/24.");
+
+            // VPN2 Evaluations
+            let v2P1 = v2User.phase1 || {};
+            let v2P2 = v2User.phase2 || {};
+            if (v2P1["Peer IP"] === "5.5.5.10/24") pbq3Score += 1; else p3Notes.push("VPN2 Phase 1 Peer IP should be 5.5.5.10/24.");
+            if (v2P1["Auth Method"] === "PSK") pbq3Score += 1; else p3Notes.push("VPN2 Phase 1 Auth Method should be PSK.");
+            if (v2P1["Encryption Algorithm"] === "AES 256") pbq3Score += 1; else p3Notes.push("VPN2 Phase 1 Cipher should be AES 256.");
+            if (v2P1["Hash Algorithm"] === "SHA 256") pbq3Score += 1; else p3Notes.push("VPN2 Phase 1 Hash should be SHA 256.");
+            if (v2P2["Protocol"] === "ESP") pbq3Score += 0.5; else p3Notes.push("VPN2 Phase 2 Protocol should be ESP.");
+            if (v2P2["Local Net/Mask"] === "192.168.2.0/24") pbq3Score += 0.5; else p3Notes.push("VPN2 Local Net should be 192.168.2.0/24.");
+
+            pbq3Score = Math.min(10, Math.round(pbq3Score));
+            activeQuestions[2].earned = pbq3Score;
+            activeQuestions[2].notes = p3Notes;
+            totalRawEarned += pbq3Score;
+            metrics[3].c += pbq3Score; metrics[3].t += 10;
+
+            // Evaluate PBQ 4 (Network Threat Log Analysis)
+            let pbq4Score = 0;
+            let p4Notes = [];
+            let p4Keys = { s1: 'clean', s2: 'origin', s3: 'infected', s4: 'clean', s5: 'infected' };
+            let p4FeedbackMap = {
+                s1: "10.20.2.15 - Clean: svch0st.exe was detected and successfully quarantined. No further issues reported.",
+                s2: "10.20.2.25 - Origin: Detected svch0st.exe, but failed to quarantine it. Appears in the firewall logs as a source initiating multiple outbound connections.",
+                s3: "192.168.30.15 - Infected: Logs show svch0st.exe disabled scheduled scans and updates. Active C2 connection present.",
+                s4: "192.168.30.25 - Clean: svch0st.exe was detected and quarantined cleanly.",
+                s5: "192.168.30.35 - Infected: Heuristic detection of svch0st.exe failed quarantine with active lateral SMB connections."
+            };
+            
+            // Check host diagnoses
+            Object.keys(p4Keys).forEach(k => {
+                if (pbqState[4].status[k] === p4Keys[k]) {
+                    pbq4Score += 2;
+                } else {
+                    p4Notes.push(p4FeedbackMap[k]);
+                }
+            });
+
+            // Verify device log inspection / analysis requirements (all 6 nodes: s1, s2, s3, s4, s5, fw)
+            const allNetworkEntities = ['s1', 's2', 's3', 's4', 's5', 'fw'];
+            const entityLabels = {
+                s1: 'Workstation 10.20.2.15',
+                s2: 'Workstation 10.20.2.25',
+                s3: 'Workstation 192.168.30.15',
+                s4: 'Workstation 192.168.30.25',
+                s5: 'Workstation 192.168.30.35',
+                fw: 'Central Firewall Gateway'
+            };
+
+            let uninspectedEntities = [];
+            allNetworkEntities.forEach(entKey => {
+                if (!pbqState[4].visited[entKey]) {
+                    uninspectedEntities.push(entityLabels[entKey]);
+                }
+            });
+
+            if (uninspectedEntities.length > 0) {
+                let inspectionPenalty = uninspectedEntities.length * 1.5;
+                pbq4Score = Math.max(0, pbq4Score - inspectionPenalty);
+                p4Notes.push(`Inspection Penalty Applied (-${inspectionPenalty.toFixed(1)} pts): Proper forensic analysis requires clicking and reviewing logs on ALL network devices. Uninspected logs: ${uninspectedEntities.join(', ')}.`);
+            }
+
+            activeQuestions[3].earned = pbq4Score;
+            activeQuestions[3].notes = p4Notes;
+            totalRawEarned += pbq4Score;
+            metrics[4].c += pbq4Score; metrics[4].t += 10;
+
+            // Evaluate MCQs (Questions 5 to 74)
+            for (let i = 4; i < activeQuestions.length; i++) {
+                let q = activeQuestions[i];
+                let dId = q.domain;
+                metrics[dId].t += 1;
+
+                let isCorrect = (userResponses[i] !== undefined && userResponses[i] === q.keyIndex);
+                if (isCorrect) {
+                    totalRawEarned += 1;
+                    metrics[dId].c += 1;
+                    q.earned = 1;
+                } else {
+                    q.earned = 0;
+                }
+                q.userChoiceIdx = userResponses[i];
+            }
+
+            let ratio = totalRawEarned / totalRawPossible;
+            let scaledScore = Math.round(100 + (ratio * 800));
+
+            document.getElementById('scaled-score-val').innerText = scaledScore;
+            document.getElementById('scaled-score-lbl').innerText = scaledScore;
+            document.getElementById('raw-performance-lbl').innerText = `Raw performance: ${totalRawEarned.toFixed(1)} / ${totalRawPossible}.0 points (${Math.round(ratio * 100)}%)`;
+
+            const badge = document.getElementById('pass-fail-badge');
+            if (scaledScore >= 750) {
+                badge.innerText = "PASSED";
+                badge.className = "status-badge status-pass";
+            } else {
+                badge.innerText = "FAILED";
+                badge.className = "status-badge status-fail";
+            }
+
+            const rowsZone = document.getElementById('domain-performance-rows');
+            rowsZone.innerHTML = "";
+            for (let key in metrics) {
+                let d = metrics[key];
+                let dPct = d.t > 0 ? Math.round((d.c / d.t) * 100) : 0;
+                rowsZone.innerHTML += `
+                    <div class="domain-row">
+                        <div class="domain-info"><span>${d.lbl}</span><strong>${d.c.toFixed(1)} / ${d.t}.0 (${dPct}%)</strong></div>
+                        <div class="progress-bar-bg"><div class="progress-bar-fill" style="width: ${dPct}%;"></div></div>
+                    </div>
+                `;
+            }
+
+            const detailedZone = document.getElementById('detailed-breakdown-container');
+            detailedZone.innerHTML = "";
+
+            activeQuestions.forEach((q, idx) => {
+                if (q.earned === q.points) return; // Skip full-credit questions
+
+                if (q.isPBQ) {
+                    let missedItemsHTML = "";
+                    if (q.notes && q.notes.length > 0) {
+                        missedItemsHTML = `<ul style="font-size:13px; color:var(--fail-color); margin:8px 0; padding-left:20px;">` +
+                            q.notes.map(n => `<li>${n}</li>`).join('') + `</ul>`;
+                    }
+
+                    detailedZone.innerHTML += `
+                        <div class="review-item incorrect">
+                            <p style="font-weight:bold; margin-top:0; color:#1e293b;">Item ${idx + 1}: Performance-Based Question Evaluation</p>
+                            <div style="font-size:13px; color:#555; margin-bottom:8px;"><strong>Objective Context:</strong> ${q.domainName} — ${q.objective}</div>
+                            <p style="margin-bottom:10px;">"${q.text}"</p>
+                            <div style="font-size:14px; font-weight:bold; color:var(--fail-color); margin-bottom:8px;">Score Earned: ${q.earned} / 10.0 Points</div>
+                            ${missedItemsHTML}
+                            <div class="rationale-box">
+                                <strong>Detailed Answer Key Explanation:</strong><br>
+                                ${getPBQRationaleText(q.pbqId)}
+                            </div>
+                        </div>`;
+                } else {
+                    let selectionText = q.userChoiceIdx !== undefined ? q.options[q.userChoiceIdx] : "Unanswered / Blank";
+                    let keyText = q.options[q.keyIndex];
+
+                    detailedZone.innerHTML += `
+                        <div class="review-item incorrect">
+                            <p style="font-weight:bold; margin-top:0;">Item ${idx + 1}: Missed Multiple Choice Question</p>
+                            <div style="font-size:13px; color:#555; margin-bottom:8px;"><strong>Objective Context:</strong> ${q.domainName} — ${q.objective}</div>
+                            <p style="font-style:italic; margin-bottom:12px;">"${q.text}"</p>
+                            <ul style="font-size:14px; margin-bottom:12px; padding-left:20px;">
+                                <li><strong>Your Selection:</strong> <span style="color:var(--fail-color);">${selectionText}</span></li>
+                                <li><strong>Correct Option:</strong> <span style="color:var(--success-color); font-weight:bold;">${keyText}</span></li>
+                            </ul>
+                            <div class="rationale-box">
+                                <strong>Explanation:</strong> ${q.rationale}
+                            </div>
+                        </div>`;
+                }
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function getPBQRationaleText(pbqId) {
+            if (pbqId === 1) {
+                return `1. <code>ssh-keygen -t ed25519...</code> generates the key pair.<br>
+                        2. <code>ssh-copy-id -i ...</code> copies the public key to the remote host.<br>
+                        3. <code>ssh -i ...</code> initiates passwordless private key login.<br>
+                        4. <code>ssh -vvv -i ...</code> verifies authentication in verbose mode to confirm 'Authentication succeeded (publickey)'.<br>
+                        <em>Steps 5 and 6 should remain empty as only the minimum four commands are required.</em>`;
+            } else if (pbqId === 2) {
+                return `• Scenario 1: Keystroke capturing targets Keyboard Drivers via Keyloggers (Remediation: Anti-keylogger).<br>
+                        • Scenario 2: File system encryption demands ransom (Remediation: Offline backups).<br>
+                        • Scenario 3: Adware causes web browser popups (Remediation: Anti-adware tool).<br>
+                        • Scenario 4: Deep OS hooks represent Rootkits (Remediation: Reimage OS).`;
+            } else if (pbqId === 3) {
+                return `• Phase 1 sets up peer-to-peer security associations. VPN1 must target VPN2 Peer IP (5.5.5.20/24) and VPN2 must target VPN1 Peer IP (5.5.5.10/24) using PSK, AES 256, and SHA 256.<br>
+                        • Phase 2 establishes bulk IPsec traffic tunnels using ESP, AES 256, and matching local/remote subnet definitions.`;
+            } else if (pbqId === 4) {
+                return `• 10.20.2.15 & 192.168.30.25 (Clean): svch0st.exe was detected and successfully quarantined.<br>
+                        • 10.20.2.25 (Origin): Heuristic detection failed to quarantine, initiating outbound C2 connections.<br>
+                        • 192.168.30.15 & 192.168.30.35 (Infected): Malware disabled local security tools and performed lateral network pivoting.<br>
+                        <em>Note: Complete log analysis requires clicking on every device and firewall entity in the topology before diagnosis.</em>`;
+            }
+            return "";
+        }
+
+        // Initialize launch timer on page load
+        window.addEventListener('DOMContentLoaded', initLaunchTimer);
+    </script>
+</body>
+</html>
